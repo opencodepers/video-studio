@@ -1,0 +1,114 @@
+[
+  {
+    "name": "velith-v0.66.0-horizontal-1080p.mp4",
+    "local": "out/video-1-velith/velith-v0.66.0-horizontal-1080p.mp4",
+    "size": 10060398,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-vertical-1080x1920.mp4",
+    "local": "out/video-1-velith/velith-v0.66.0-vertical-1080x1920.mp4",
+    "size": 10971724,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-thumbnail.png",
+    "local": "out/video-1-velith/thumbnail.png",
+    "size": 259397,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-listing.horizontal.md",
+    "local": "out/video-1-velith/listing.horizontal.md",
+    "size": 7259,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.md",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-listing.vertical.md",
+    "local": "out/video-1-velith/listing.vertical.md",
+    "size": 7208,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.md",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-listing.horizontal.json",
+    "local": "out/video-1-velith/listing.horizontal.json",
+    "size": 5382,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.json",
+    "error": null
+  },
+  {
+    "name": "velith-v0.66.0-listing.vertical.json",
+    "local": "out/video-1-velith/listing.vertical.json",
+    "size": 5368,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.json",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-horizontal-1080p.mp4",
+    "local": "out/video-2-3d-tools/gouge-openember-horizontal-1080p.mp4",
+    "size": 8717596,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-vertical-1080x1920.mp4",
+    "local": "out/video-2-3d-tools/gouge-openember-vertical-1080x1920.mp4",
+    "size": 9383743,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-thumbnail.png",
+    "local": "out/video-2-3d-tools/thumbnail.png",
+    "size": 479799,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-listing.horizontal.md",
+    "local": "out/video-2-3d-tools/listing.horizontal.md",
+    "size": 6783,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.md",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-listing.vertical.md",
+    "local": "out/video-2-3d-tools/listing.vertical.md",
+    "size": 6726,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.md",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-listing.horizontal.json",
+    "local": "out/video-2-3d-tools/listing.horizontal.json",
+    "size": 6464,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.json",
+    "error": null
+  },
+  {
+    "name": "gouge-openember-listing.vertical.json",
+    "local": "out/video-2-3d-tools/listing.vertical.json",
+    "size": 6449,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.json",
+    "error": null
+  }
+]

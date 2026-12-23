@@ -17,7 +17,9 @@
     "fonts": "node scripts/fonts-check.mjs",
     "check": "node scripts/check.mjs",
     "upload": "node scripts/upload-youtube.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "watch": "node scripts/build-watch.mjs",
+    "publish-plan": "node scripts/build-publish.mjs"
   },
   "dependencies": {
     "@primer/css": "^22.3.5",

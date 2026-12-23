@@ -1,0 +1,745 @@
+{
+  "checkedAt": "2026-12-23T20:38:22.715Z",
+  "watchUrl": "https://opencodepers.github.io/studio/watch.html",
+  "releaseAssets": [
+    {
+      "name": "velith-v0.66.0-horizontal-1080p.mp4",
+      "localBytes": 10060398,
+      "browserBytes": 10060398,
+      "suggestedFilename": "velith-v0.66.0-horizontal-1080p.mp4",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-vertical-1080x1920.mp4",
+      "localBytes": 10971724,
+      "browserBytes": 10971724,
+      "suggestedFilename": "velith-v0.66.0-vertical-1080x1920.mp4",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-thumbnail.png",
+      "localBytes": 259397,
+      "browserBytes": 259397,
+      "suggestedFilename": "velith-v0.66.0-thumbnail.png",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-listing.horizontal.md",
+      "localBytes": 7259,
+      "browserBytes": 7259,
+      "suggestedFilename": "velith-v0.66.0-listing.horizontal.md",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-listing.horizontal.json",
+      "localBytes": 5382,
+      "browserBytes": 5382,
+      "suggestedFilename": "velith-v0.66.0-listing.horizontal.json",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-listing.vertical.md",
+      "localBytes": 7208,
+      "browserBytes": 7208,
+      "suggestedFilename": "velith-v0.66.0-listing.vertical.md",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "velith-v0.66.0-listing.vertical.json",
+      "localBytes": 5368,
+      "browserBytes": 5368,
+      "suggestedFilename": "velith-v0.66.0-listing.vertical.json",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-horizontal-1080p.mp4",
+      "localBytes": 8717596,
+      "browserBytes": 8717596,
+      "suggestedFilename": "gouge-openember-horizontal-1080p.mp4",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-vertical-1080x1920.mp4",
+      "localBytes": 9383743,
+      "browserBytes": 9383743,
+      "suggestedFilename": "gouge-openember-vertical-1080x1920.mp4",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-thumbnail.png",
+      "localBytes": 479799,
+      "browserBytes": 479799,
+      "suggestedFilename": "gouge-openember-thumbnail.png",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-listing.horizontal.md",
+      "localBytes": 6783,
+      "browserBytes": 6783,
+      "suggestedFilename": "gouge-openember-listing.horizontal.md",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-listing.horizontal.json",
+      "localBytes": 6464,
+      "browserBytes": 6464,
+      "suggestedFilename": "gouge-openember-listing.horizontal.json",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-listing.vertical.md",
+      "localBytes": 6726,
+      "browserBytes": 6726,
+      "suggestedFilename": "gouge-openember-listing.vertical.md",
+      "http200": true,
+      "ok": true
+    },
+    {
+      "name": "gouge-openember-listing.vertical.json",
+      "localBytes": 6449,
+      "browserBytes": 6449,
+      "suggestedFilename": "gouge-openember-listing.vertical.json",
+      "http200": true,
+      "ok": true
+    }
+  ],
+  "pages": [
+    {
+      "label": "1440",
+      "mode": "dark",
+      "viewport": [
+        1440,
+        900
+      ],
+      "videos": [
+        {
+          "cut": "video-1-h",
+          "expected": 76.5,
+          "dur": 76.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-1-v",
+          "expected": 79,
+          "dur": 79,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-h",
+          "expected": 52.5,
+          "dur": 52.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-v",
+          "expected": 53.5,
+          "dur": 53.5,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        }
+      ],
+      "theme": "dark",
+      "bodyBackground": "rgb(13, 17, 23)",
+      "thumbnails": [
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 320
+        },
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 320
+        }
+      ],
+      "listings": [
+        {
+          "index": 0,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 614,
+          "cw": 614,
+          "boxH": 298,
+          "textH": 2887
+        },
+        {
+          "index": 1,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 412,
+          "cw": 412,
+          "boxH": 298,
+          "textH": 3687
+        },
+        {
+          "index": 2,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 614,
+          "cw": 614,
+          "boxH": 298,
+          "textH": 2776
+        },
+        {
+          "index": 3,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 412,
+          "cw": 412,
+          "boxH": 298,
+          "textH": 3482
+        }
+      ],
+      "videoBoxes": [
+        {
+          "cut": "video-1-h",
+          "w": 614,
+          "h": 345,
+          "left": 179,
+          "right": 793,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-1-v",
+          "w": 338,
+          "h": 601,
+          "left": 886,
+          "right": 1224,
+          "ratio": 0.563
+        },
+        {
+          "cut": "video-2-h",
+          "w": 614,
+          "h": 345,
+          "left": 179,
+          "right": 793,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-2-v",
+          "w": 338,
+          "h": 601,
+          "left": 886,
+          "right": 1224,
+          "ratio": 0.563
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clipped": [],
+      "outside": [],
+      "wide": [],
+      "errors": []
+    },
+    {
+      "label": "1440",
+      "mode": "light",
+      "viewport": [
+        1440,
+        900
+      ],
+      "videos": [
+        {
+          "cut": "video-1-h",
+          "expected": 76.5,
+          "dur": 76.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.87,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-1-v",
+          "expected": 79,
+          "dur": 79,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-h",
+          "expected": 52.5,
+          "dur": 52.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-v",
+          "expected": 53.5,
+          "dur": 53.5,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        }
+      ],
+      "theme": "light",
+      "bodyBackground": "rgb(255, 255, 255)",
+      "thumbnails": [
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 320
+        },
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 320
+        }
+      ],
+      "listings": [
+        {
+          "index": 0,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 614,
+          "cw": 614,
+          "boxH": 298,
+          "textH": 2887
+        },
+        {
+          "index": 1,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 412,
+          "cw": 412,
+          "boxH": 298,
+          "textH": 3687
+        },
+        {
+          "index": 2,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 614,
+          "cw": 614,
+          "boxH": 298,
+          "textH": 2776
+        },
+        {
+          "index": 3,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 412,
+          "cw": 412,
+          "boxH": 298,
+          "textH": 3482
+        }
+      ],
+      "videoBoxes": [
+        {
+          "cut": "video-1-h",
+          "w": 614,
+          "h": 345,
+          "left": 179,
+          "right": 793,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-1-v",
+          "w": 338,
+          "h": 601,
+          "left": 886,
+          "right": 1224,
+          "ratio": 0.563
+        },
+        {
+          "cut": "video-2-h",
+          "w": 614,
+          "h": 345,
+          "left": 179,
+          "right": 793,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-2-v",
+          "w": 338,
+          "h": 601,
+          "left": 886,
+          "right": 1224,
+          "ratio": 0.563
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clipped": [],
+      "outside": [],
+      "wide": [],
+      "errors": []
+    },
+    {
+      "label": "390",
+      "mode": "dark",
+      "viewport": [
+        390,
+        844
+      ],
+      "videos": [
+        {
+          "cut": "video-1-h",
+          "expected": 76.5,
+          "dur": 76.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-1-v",
+          "expected": 79,
+          "dur": 79,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-h",
+          "expected": 52.5,
+          "dur": 52.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-v",
+          "expected": 53.5,
+          "dur": 53.5,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        }
+      ],
+      "theme": "dark",
+      "bodyBackground": "rgb(13, 17, 23)",
+      "thumbnails": [
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 344
+        },
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 344
+        }
+      ],
+      "listings": [
+        {
+          "index": 0,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4598
+        },
+        {
+          "index": 1,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4542
+        },
+        {
+          "index": 2,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4375
+        },
+        {
+          "index": 3,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4338
+        }
+      ],
+      "videoBoxes": [
+        {
+          "cut": "video-1-h",
+          "w": 320,
+          "h": 180,
+          "left": 35,
+          "right": 355,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-1-v",
+          "w": 320,
+          "h": 569,
+          "left": 35,
+          "right": 355,
+          "ratio": 0.563
+        },
+        {
+          "cut": "video-2-h",
+          "w": 320,
+          "h": 180,
+          "left": 35,
+          "right": 355,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-2-v",
+          "w": 320,
+          "h": 569,
+          "left": 35,
+          "right": 355,
+          "ratio": 0.563
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clipped": [],
+      "outside": [],
+      "wide": [],
+      "errors": []
+    },
+    {
+      "label": "390",
+      "mode": "light",
+      "viewport": [
+        390,
+        844
+      ],
+      "videos": [
+        {
+          "cut": "video-1-h",
+          "expected": 76.5,
+          "dur": 76.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-1-v",
+          "expected": 79,
+          "dur": 79,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-h",
+          "expected": 52.5,
+          "dur": 52.5,
+          "w": 1920,
+          "h": 1080,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        },
+        {
+          "cut": "video-2-v",
+          "expected": 53.5,
+          "dur": 53.5,
+          "w": 1080,
+          "h": 1920,
+          "ready": 4,
+          "error": null,
+          "currentTime": 0.86,
+          "advancedBy": 0.7,
+          "paused": false,
+          "played": true
+        }
+      ],
+      "theme": "light",
+      "bodyBackground": "rgb(255, 255, 255)",
+      "thumbnails": [
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 344
+        },
+        {
+          "ok": true,
+          "w": 1280,
+          "h": 720,
+          "shownW": 344
+        }
+      ],
+      "listings": [
+        {
+          "index": 0,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4598
+        },
+        {
+          "index": 1,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4542
+        },
+        {
+          "index": 2,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4375
+        },
+        {
+          "index": 3,
+          "hasTitle": true,
+          "exact": true,
+          "sw": 320,
+          "cw": 320,
+          "boxH": 298,
+          "textH": 4338
+        }
+      ],
+      "videoBoxes": [
+        {
+          "cut": "video-1-h",
+          "w": 320,
+          "h": 180,
+          "left": 35,
+          "right": 355,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-1-v",
+          "w": 320,
+          "h": 569,
+          "left": 35,
+          "right": 355,
+          "ratio": 0.563
+        },
+        {
+          "cut": "video-2-h",
+          "w": 320,
+          "h": 180,
+          "left": 35,
+          "right": 355,
+          "ratio": 1.778
+        },
+        {
+          "cut": "video-2-v",
+          "w": 320,
+          "h": 569,
+          "left": 35,
+          "right": 355,
+          "ratio": 0.563
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clipped": [],
+      "outside": [],
+      "wide": [],
+      "errors": []
+    }
+  ],
+  "failures": []
+}

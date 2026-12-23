@@ -10,3 +10,4 @@ studio/out/*.wav
 studio/out/**/*.wav
 studio/out/serve*.log
 .DS_Store
+/pages-work/

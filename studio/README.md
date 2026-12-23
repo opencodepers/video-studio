@@ -12,7 +12,13 @@ Two videos are produced, each as a horizontal 1920×1080 cut and a vertical 1080
 
 Run `npm run serve` (binds `0.0.0.0:4173`) and open `http://localhost:4173/videos.html` to watch the MP4s, open the thumbnails and jump to the listings. (`scripts/serve.mjs` uses the Range-capable static server in `scripts/lib/studio.mjs`, so seeking works.) `videos.json` is the same index in machine-readable form.
 
-**YouTube upload status:** not uploaded. The channel's Google account (`cudic.games@gmail.com`) is locked and its sign-in expired; no sign-in was attempted. The MP4s, thumbnails and listing files are final. `scripts/upload-youtube.mjs` uploads a cut in one command once a saved OAuth sign-in is available (see [Upload](#upload-to-youtube)).
+## Public now
+
+- **Watch page:** <https://opencodepers.github.io/studio/watch.html> — plays all four cuts from the public release URLs, shows both thumbnails and the full listing text. It uses the vendored Primer CSS, a dark/light theme toggle, custom scrollbars, and works at 390 px wide. Source: `watch.html` (built by `scripts/build-watch.mjs`). The hosted copy lives in `opencodepers/opencodepers.github.io` under `studio/` (`watch.html` + `assets/`).
+- **Release assets:** <https://github.com/opencodepers/video-studio/releases/tag/videos-2026-12-23> — 14 files, 38.07 MiB (four MP4s, two thumbnails, four listing `.md` and four listing `.json`). URL manifest: `out/release-assets.json`.
+- **Publish plan:** [PUBLISH.md](PUBLISH.md) — ten-minute plain steps, exact copy for each account, Bluesky/Mastodon post text, and YouTube/TikTok marked WAITING on the locked Google account.
+
+**YouTube upload status:** not uploaded. The channel's Google account (`cudic.games@gmail.com`) is locked and its sign-in expired; no sign-in was attempted. The MP4s, thumbnails and listing files are final and already public on the release and watch page. `scripts/upload-youtube.mjs` uploads a cut in one command once a saved OAuth sign-in is available (see [Upload](#upload-to-youtube)).
 
 ---
 
@@ -77,13 +83,17 @@ studio/
     check.mjs             loud full check (see below) → out/check-report.json
     write-listings.mjs    generates the truthful listing .md/.json files from captured evidence
     write-videos-page.mjs generates videos.html + videos.json from the final files
+    build-watch.mjs       generates watch.html from the listings and release-assets.json
+    build-publish.mjs     generates PUBLISH.md from publish-template.md and the exact listings
+    publish-template.md   plain-text template for PUBLISH.md (filled by build-publish.mjs)
     upload-youtube.mjs    one-command YouTube upload (Data API v3) with --dry-run
   captures/               raw captures: screenshots, frames, PTY transcripts, evidence.json, summaries
   clips/                  normalised 30 fps JPG-frame clips used by scenes (with clip.json + pointer paths)
   vendor/                 read-only releases: velith tarball, Gouge binary, source checkouts for reference
   tools/                  local toolchain bits: sysroot libs, fontconfig, vulkan lavapipe ICD, velith home
   out/                    deliverables (MP4s, WAV stems, thumbnails, listings, render-meta, check-report)
-  videos.html, videos.json, README.md, package.json
+  watch.html              public watch page source (plays the four release MP4s)
+  videos.html, videos.json, PUBLISH.md, README.md, package.json
 ```
 
 ## Requirements and setup
@@ -109,6 +119,8 @@ npm run capture:3d               # Gouge v1.10.0 stages/turntable/bakes + OpenEm
 npm run render                   # 4 MP4 cuts + 2 thumbnails (about 10 minutes on this VM)
 npm run listings                 # regenerate out/video-*/listing.*.md/.json from evidence
 npm run videos                   # regenerate videos.html + videos.json
+npm run watch                    # regenerate watch.html (uses out/release-assets.json)
+npm run publish-plan             # regenerate PUBLISH.md from the exact listing JSON
 npm run check                    # loud checks; writes out/check-report.json; exit 1 on failure
 ```
 
@@ -138,6 +150,13 @@ Scene snapshots for design review: `node scripts/lib/player.mjs snap scenes/veli
 - **Listings / thumbnails / page** — all four listing JSON+MD pairs exist, titles 16–100 chars, descriptions > 200 chars with `0:00` chapters, a version string and repo links, 8+ tags under 500 joined chars, video + thumbnail paths exist, thumbnails are 1280×720, `videos.html` references every MP4, listing and thumbnail.
 
 `npm run fonts` runs the font half alone. `node scripts/upload-youtube.mjs --listing <json> --dry-run` validates a listing for upload without network.
+
+**Publishing checks (run separately from `check.mjs`, which stays offline):**
+
+- All 14 public release URLs resolve in Chromium and return the exact local byte sizes.
+- `watch.html` — local and hosted — plays all four cuts from the release URLs at real durations (1:16.5, 1:19.0, 0:52.5, 0:53.5), with both thumbnails loaded and no console errors at 390 px and 1440 px, in dark and light themes. No page text is clipped or outside the viewport.
+- `scripts/build-publish.mjs` fails if any release asset name or byte size is missing from `PUBLISH.md`, if any social text is over its platform limit, or if an exact listing title, description edge or tag list does not appear in the file.
+- To refresh the hosted page after `npm run watch`, copy `watch.html` and `assets/{vendor/primer.css, vendor/primer-primitives-dark.css, vendor/primer-primitives-light.css, fonts.css, fonts/NotoSans.ttf, fonts/NotoSansMono.ttf}` into `studio/` of `opencodepers/opencodepers.github.io` and push.
 
 ## Upload to YouTube
 

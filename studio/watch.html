@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark" data-light-theme="light" data-dark-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch — opencodepers videos (Velith v0.66.0, Gouge v1.10.0 + OpenEmber v0.28.0)</title>
+<meta name="description" content="Watch four real-footage videos from opencodepers: Velith v0.66.0, and Gouge v1.10.0 + OpenEmber v0.28.0. Primer-styled, public, no download needed.">
+<link rel="canonical" href="https://opencodepers.github.io/studio/watch.html">
+<meta property="og:title" content="Watch — opencodepers videos">
+<meta property="og:description" content="Real footage of Velith v0.66.0 and Gouge v1.10.0 + OpenEmber v0.28.0. Four cuts, public and free to watch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/studio/watch.html">
+<meta property="og:image" content="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png">
+<link rel="stylesheet" href="assets/vendor/primer.css">
+<link rel="stylesheet" href="assets/vendor/primer-primitives-dark.css">
+<link rel="stylesheet" href="assets/vendor/primer-primitives-light.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<script>
+  // Apply the saved colour mode before first paint. Data lives in localStorage only.
+  (function () {
+    try {
+      var m = localStorage.getItem("opencodepers-watch-theme");
+      if (m === "dark" || m === "light" || m === "auto") document.documentElement.setAttribute("data-color-mode", m);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  /* Page layout only. Colours, type, borders and spacing come from Primer tokens and Primer components. */
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono", "Liberation Mono", monospace;
+    --watch-accent: #ff4b1f;
+    --watch-accent-ink: #c4320a;
+    --watch-on-accent: #010409;
+  }
+  [data-color-mode="dark"] { --watch-accent-ink: #ff9b7e; }
+  @media (prefers-color-scheme: dark) { [data-color-mode="auto"] { --watch-accent-ink: #ff9b7e; } }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; scrollbar-color: var(--color-border-default) var(--color-canvas-subtle); }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-fg-default);
+    background: var(--color-canvas-default);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  /* Custom scrollbars, dark and light (Primer tokens). */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-canvas-subtle); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 999px; border: 3px solid var(--color-canvas-subtle); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-fg-subtle); }
+  ::-webkit-scrollbar-corner { background: var(--color-canvas-subtle); }
+  .watch-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .watch-header { background: var(--color-canvas-default); border-bottom: 1px solid var(--color-border-default); position: sticky; top: 0; z-index: 20; }
+  .watch-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  .watch-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .watch-mark { width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--watch-accent); color: var(--watch-on-accent); font-family: var(--font-mono); font-weight: 800; font-size: 17px; letter-spacing: -0.04em; }
+  .watch-title { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .watch-sub { font-size: 13px; color: var(--color-fg-muted); line-height: 1.3; }
+  .watch-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .theme-switch { display: inline-flex; gap: 0; }
+  .theme-switch .btn { border-radius: 0; margin-left: -1px; }
+  .theme-switch .btn:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .theme-switch .btn:last-child { border-radius: 0 6px 6px 0; }
+  .theme-switch .btn[aria-pressed="true"] { background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text); border-color: var(--color-btn-primary-border); position: relative; z-index: 1; }
+  main.watch-wrap { padding-top: 28px; padding-bottom: 56px; }
+  .hero { margin-bottom: 20px; }
+  .hero h1 { font-size: 36px; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--watch-accent-ink); }
+  .hero p { margin: 0; max-width: 820px; color: var(--color-fg-muted); font-size: 17px; }
+  .hero p code, .intro-lede code { font-family: var(--font-mono); font-size: 0.92em; background: var(--color-canvas-subtle); border: 1px solid var(--color-border-muted); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+  .notice { margin-bottom: 24px; font-size: 14px; }
+  .notice strong { font-weight: 700; }
+  .notice code { font-family: var(--font-mono); font-size: 0.92em; }
+  .video-section { margin-bottom: 28px; }
+  .video-head { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+  .video-head h2 { flex: 1 1 320px; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; }
+  .video-head h2 .f5 { font-size: 16px; }
+  .Label--accent { background: var(--watch-accent); color: var(--watch-on-accent) !important; border-color: transparent !important; font-weight: 700; }
+  .video-intro { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+  .thumb-link { display: block; line-height: 0; border-radius: 8px; }
+  .thumb-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--color-border-default); background: #010409; }
+  .intro-text { min-width: 0; }
+  .intro-lede { margin: 0 0 8px; font-size: 16px; line-height: 1.55; }
+  .video-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .cut-card { min-width: 0; }
+  .cut-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cut-head strong { font-size: 14px; }
+  .cut-head .Counter { margin-left: auto; font-family: var(--font-mono); }
+  .cut-body { min-width: 0; }
+  .video-shell { width: 100%; background: #010409; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-border-default); }
+  .cut-card.portrait .video-shell { max-width: 340px; margin: 0 auto; }
+  .watch-video { display: block; width: 100%; height: auto; background: #010409; }
+  .cut-card.landscape .watch-video { aspect-ratio: 16 / 9; }
+  .cut-card.portrait .watch-video { aspect-ratio: 9 / 16; }
+  .cut-meta { margin: 12px 0 6px; }
+  .cut-files { font-family: var(--font-mono); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .listing-details, .chapters-details { border-top: 1px solid var(--color-border-default); padding-top: 10px; margin-top: 10px; font-size: 14px; }
+  .listing-details summary, .chapters-details summary { cursor: pointer; font-weight: 600; color: var(--color-fg-default); }
+  .listing-scroll { margin-top: 10px; max-height: 300px; overflow: auto; border: 1px solid var(--color-border-default); border-radius: 6px; background: var(--color-canvas-subtle); scrollbar-width: thin; scrollbar-color: var(--color-border-default) var(--color-canvas-subtle); }
+  .listing-text { margin: 0; padding: 12px 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; color: var(--color-fg-default); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .chapters { margin: 10px 0 0; padding-left: 22px; columns: 2; column-gap: 24px; }
+  .chapters li { margin-bottom: 4px; break-inside: avoid; }
+  .chapters .mono { color: var(--color-fg-muted); margin-right: 4px; }
+  .asset-table-wrap { overflow-x: auto; }
+  .asset-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .asset-table th, .asset-table td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--color-border-default); vertical-align: top; }
+  .asset-table thead th { border-top: 0; color: var(--color-fg-muted); font-weight: 600; }
+  .asset-table td.text-right, .asset-table th.text-right { text-align: right; white-space: nowrap; }
+  .file-name { overflow-wrap: anywhere; }
+  .watch-footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--color-border-default); color: var(--color-fg-muted); font-size: 13px; }
+  .watch-footer p { margin: 0 0 6px; }
+  @media (max-width: 900px) {
+    .video-grid { grid-template-columns: minmax(0, 1fr); }
+    .video-intro { grid-template-columns: minmax(0, 1fr); }
+    .thumb-link { max-width: 420px; }
+    .cut-card.portrait .video-shell { max-width: 320px; }
+  }
+  @media (max-width: 600px) {
+    .watch-wrap { padding-left: 12px; padding-right: 12px; }
+    .watch-header { position: static; }
+    .watch-header-inner { padding-top: 10px; padding-bottom: 10px; }
+    .hero h1 { font-size: 29px; }
+    .hero p { font-size: 16px; }
+    .video-head h2 { font-size: 21px; flex-basis: 100%; }
+    .Box-body { padding: 12px; }
+    .Box-header { padding: 11px 12px; }
+    .video-section > .Box-body { padding: 12px 10px 12px; }
+    .cut-card > .Box-body { padding: 10px 10px 12px; }
+    .cut-card > .Box-header { padding: 10px 10px; gap: 6px 8px; }
+    .chapters { columns: 1; }
+    .cut-card.portrait .video-shell { max-width: 100%; }
+    .watch-nav .btn { padding: 5px 10px; }
+    .file-kind { display: none; }
+    .asset-table th, .asset-table td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="watch-header">
+  <div class="watch-wrap watch-header-inner">
+    <div class="watch-brand">
+      <span class="watch-mark" aria-hidden="true">oc</span>
+      <div>
+        <div class="watch-title">opencodepers <span class="Label">videos</span></div>
+        <div class="watch-sub">Real footage · Primer scenes · 23 Dec 2026</div>
+      </div>
+    </div>
+    <nav class="watch-nav" aria-label="Links and colour theme">
+      <a class="btn btn-sm" href="https://github.com/opencodepers/video-studio">Source</a>
+      <a class="btn btn-sm" href="https://github.com/opencodepers/video-studio/releases/tag/videos-2026-12-23">Release assets</a>
+      <a class="btn btn-sm" href="https://github.com/opencodepers/video-studio/blob/main/studio/PUBLISH.md">Publish plan</a>
+      <div class="theme-switch" role="group" aria-label="Colour mode">
+        <button class="btn btn-sm" type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button class="btn btn-sm" type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button class="btn btn-sm" type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="watch-wrap">
+  <section class="hero">
+    <h1>Watch the videos. <em>Real pixels, real runs.</em></h1>
+    <p>Four cuts from two opencodepers videos, playing straight from the public release assets. Dark and light themes use the vendored Primer CSS. Every clip below is the finished MP4; nothing was re-cut for this page.</p>
+  </section>
+
+  <div class="flash flash-warn notice" role="status">
+    <strong>Publishing status:</strong> YouTube and TikTok uploads are waiting because the channel Google account (<code>cudic.games@gmail.com</code>) is locked. The finished MP4s, thumbnails and YouTube listings are public here and as direct downloads. Step-by-step posting instructions for the accounts we do have are in the <a href="https://github.com/opencodepers/video-studio/blob/main/studio/PUBLISH.md">publish plan</a>.
+  </div>
+
+  
+  <section class="Box video-section" id="video-1" aria-labelledby="video-1-title">
+    <div class="Box-header video-head">
+      <span class="Label Label--accent">Video 1</span>
+      <h2 class="h2 mb-0" id="video-1-title">Velith v0.66.0 <span class="color-fg-muted f5 text-normal">— Draw it. Prove it.</span></h2>
+      <div class="head-labels">
+        <span class="Label">Horizontal 1:16.5</span>
+        <span class="Label">Vertical 1:19.0</span>
+      </div>
+    </div>
+    <div class="Box-body">
+      <div class="video-intro">
+        <a class="thumb-link" href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png" title="Open the 1280×720 thumbnail PNG">
+          <img class="thumb-img" src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png" width="1280" height="720" alt="Velith v0.66.0 thumbnail: Draw it. Prove it." data-thumb="1">
+        </a>
+        <div class="intro-text">
+          <p class="intro-lede">Real footage of the Velith v0.66.0 live site and a real terminal running <code>velith prove</code> and <code>velith explain --check</code> from the v0.66.0 release tarball.</p>
+          <p class="color-fg-muted text-small mb-2">Filmed: Velith v0.66.0 (released 23 Dec 2026) · 18 theorems, 180 steps · 227 + 21 claims · 156 particles · 96-point orbit cloud</p>
+          <p class="text-small mb-2">
+            <span class="Label">thumbnail.png</span> 1280×720 · PNG · 253.3 KiB —
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png">download thumbnail</a>
+          </p>
+          <p class="text-small color-fg-muted mb-0">Every frame is real footage from the named app versions. No stock footage, no AI images. Music is generated in-studio. YouTube upload is not done yet (see the note above and the publish plan).</p>
+        </div>
+      </div>
+      <div class="video-grid">
+        
+      <div class="Box cut-card landscape" id="cut-1-h">
+        <div class="Box-header cut-head">
+          <span class="Label Label--accent">Horizontal cut</span>
+          <strong>1920×1080 · 30 fps</strong>
+          <span class="Counter" title="real duration">1:16.5</span>
+        </div>
+        <div class="Box-body cut-body">
+          <div class="video-shell">
+            <video class="watch-video" controls preload="metadata" playsinline poster="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png"
+                   width="1920" height="1080" data-cut="video-1-h" data-expected-duration="76.5"
+                   aria-label="Velith v0.66.0 — Horizontal cut, 1920×1080, 1:16.5">
+              <source src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4" type="video/mp4">
+              <div class="flash flash-warn">This browser cannot play MP4. <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4">Download the Horizontal MP4</a>.</div>
+            </video>
+          </div>
+          <p class="cut-meta color-fg-muted text-small">
+            Real duration <strong>1:16.5</strong> · 1920×1080 · H264 yuv420p · AAC 2ch 48000 Hz · 9.6 MiB.
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4">Download MP4</a>.
+          </p>
+          <div class="cut-files text-small">
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.md">listing.md</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.json">listing.json</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4">MP4 (9.6 MiB)</a>
+          </div>
+          <details class="listing-details">
+            <summary>Listing text · horizontal cut (Markdown)</summary>
+            <div class="listing-scroll" tabindex="0" role="region" aria-label="Velith v0.66.0 Horizontal listing text">
+              <pre class="listing-text"># YouTube listing — Velith v0.66.0 — draw it, prove it: live canvas, playground + 18-theorem checker
+
+- **Video ID:** `velith-v0.66.0-horizontal`
+- **Orientation / cut:** horizontal
+- **Video file:** `velith-v0.66.0-horizontal-1080p.mp4` (1920x1080, 30 fps, 76.5 s)
+- **Thumbnail:** `thumbnail.png` (1280x720 PNG, made from Primer HTML/CSS scene `scenes/thumb-velith.html`)
+- **Category:** Science &amp; Technology (id 28) · **Language:** en · **Made for kids:** no
+- **Suggested visibility:** `unlisted` (review first, then set public in YouTube Studio or pass `--privacy public` to the upload script)
+- **Tags (15, 186/500 chars):** velith, opencodepers, programming language, proof checker, theorem prover, formal verification, webassembly, wasm, canvas animation, playground, compiler, v0.66.0, real footage, tech demo, 23 Dec 2026
+
+## Title
+
+```
+Velith v0.66.0 — draw it, prove it: live canvas, playground + 18-theorem checker
+```
+
+## Description (copy everything inside the block, without the fences)
+
+```text
+Velith is a language for apps that draw and prove things. Every frame in this video is real footage of Velith v0.66.0 (released 23 Dec 2026): the live site drawing with a real pointer, the playground compiling and running a real Velith program in the browser, and the v0.66.0 release tarball running velith prove and velith explain --check in a terminal.
+
+Filmed version: Velith v0.66.0
+Repo: https://github.com/opencodepers/velith
+Release: https://github.com/opencodepers/velith/releases/tag/v0.66.0
+Live site: https://opencodepers.github.io/velith/
+
+What you see:
+- flow.html: 156 particles on a 2D canvas, driven by real mouse input (1440x810 viewport), then the same page at its native 390x844 mobile viewport. The two desktop flow shots zoom into the real canvas and play at 0.5x slow motion so the particles are readable; the 390x844 mobile clip plays at real-time 30 fps. Both disclosures are on screen.
+- orbit.html (new in v0.66): a wireframe cube (8 vertices) and a 96-point surface cloud, with list element assignment updating each projection in place; pointer-driven rotation; orbit.wasm built in Velith.
+- playground.html: the Map and Set preset was selected, then Run was clicked. The page reports: Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B (this capture; timings and sizes can vary per run).
+- velith prove stdlib/mathproof.vel demos/mathx.vel, installed from the v0.66.0 release tarball: checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms. Exit 0. Checker 306.9 ms and kernel compile 493.0 ms are from this run and vary.
+- velith explain --check: 227 claims (16 theorems) in stdlib/mathproof.explain.txt plus 21 claims (2 theorems) in demos/mathx.explain.txt, 248 claims total, exit 0. In a copy, one doc comment for sum_to was edited; the same check then named the stale claim and exited 1 with error[P012].
+
+Proof scope, stated plainly: these 18 theorems are over Nat and List&lt;Nat&gt; (append, reverse, add, map, sum, mul). This is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.
+
+Footage notes: real screen captures of the live site and a real PTY transcript of the installed v0.66.0 tarball; no stock footage, no AI-generated images. Terminal output lines are paced for readability, in real output order. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.
+
+Chapters
+0:00 Draw it. Prove it.
+0:05 Flow field, drawn every frame
+0:14 Orbit wireframe, new in v0.66
+0:20 The same page at 390 px
+0:27 Playground: compile and run live
+0:40 velith prove: 18 theorems, 180 steps
+0:57 velith explain --check and the stale-claim test
+1:10 Links and proof scope
+
+Files in this upload: velith-v0.66.0-horizontal-1080p.mp4 (1920x1080, 30 fps, 1:16.5).
+```
+
+## Chapters
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Draw it. Prove it. |
+| 0:05 | Flow field, drawn every frame |
+| 0:14 | Orbit wireframe, new in v0.66 |
+| 0:20 | The same page at 390 px |
+| 0:27 | Playground: compile and run live |
+| 0:40 | velith prove: 18 theorems, 180 steps |
+| 0:57 | velith explain --check and the stale-claim test |
+| 1:10 | Links and proof scope |
+
+## Sources filmed (exact versions)
+
+- Velith **v0.66.0** (release tag `v0.66.0`, https://github.com/opencodepers/velith/releases/tag/v0.66.0); `velith --version` printed `velith 0.66.0` from the release tarball.
+- Live site filmed at https://opencodepers.github.io/velith/ (flow.html, orbit.html, mobile flow.html, playground.html).
+- Proof run on this capture: checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms (exit 0).
+- Explain run: 227 + 21 = 248 claims, exit 0; edited-copy stale test: exit 1, `error[P012]` on `description sum_to`.
+
+## Files
+
+- `velith-v0.66.0-horizontal-1080p.mp4` — 1920x1080, 30 fps, 76.5 s
+- `velith-v0.66.0-vertical-1080x1920.mp4` — 1080x1920, 30 fps, 79.0 s
+- `thumbnail.png` — 1280x720
+- `listing.horizontal.md` / `.json`, `listing.vertical.md` / `.json`
+- `velith-v0.66.0-horizontal-1080p.wav`, `velith-v0.66.0-vertical-1080x1920.wav` — original generated audio stems (in-studio synth)
+- Source scenes: `scenes/velith-horizontal.html`, `scenes/velith-vertical.html`, `scenes/thumb-velith.html`; captures under `captures/velith/` and `clips/velith-*`.
+
+## Upload
+
+The channel's Google account (`cudic.games@gmail.com`) is locked, so nothing was uploaded. When the account is back, export the saved OAuth sign-in to a token file (see `README.md`) and run one command:
+
+```bash
+node scripts/upload-youtube.mjs --listing out/video-1-velith/listing.horizontal.json --credentials ~/.config/opencodepers-studio/youtube-token.json
+```
+
+Add `--dry-run` to validate the listing and files without touching YouTube. Add `--privacy public` only after reviewing at `--privacy unlisted`.
+
+## Truthfulness notes
+
+- Real captures only: Playwright/CDP screen capture of the live site plus a real PTY transcript from the installed v0.66.0 release tarball; no stock footage, no AI images.
+- The two desktop flow.html shots (hook and Flow field section) are zoomed into the real canvas and played at 0.5x slow motion; the pointer ring follows the recorded real pointer path at the same slowed time. The 390x844 mobile clip is real-time 30 fps. This is stated on screen in the badge and caption notes.
+- Numbers on screen come from this capture: playground Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B; prove checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms; explain 227+21 claims. Timings vary per run.
+- Terminal lines are paced for readability (0.17 s per prove line, 0.24 s per explain line) in real output order; the summary line and error line are shown verbatim.
+- Proof scope is limited to 18 theorems over Nat and List&lt;Nat&gt;; it is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.
+- The stale-claim test edits one doc comment for sum_to in a copy of the explanation file; repo sources are not modified.
+- Music is generated from scratch in-studio (sine/triangle synthesis); no third-party audio. No voiceover.
+- The two cuts share the same title/description text except the title on the vertical cut adds #shorts and the chapters follow that cut's timings.
+</pre>
+            </div>
+            <p class="text-small color-fg-muted mb-0">Also available as <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.md">velith-v0.66.0-listing.horizontal.md</a> and <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.json">velith-v0.66.0-listing.horizontal.json</a>.</p>
+          </details>
+          <details class="chapters-details">
+            <summary>Chapters · horizontal cut</summary>
+            <ol class="chapters text-small"><li><span class="mono">0:00</span> Draw it. Prove it.</li><li><span class="mono">0:05</span> Flow field, drawn every frame</li><li><span class="mono">0:14</span> Orbit wireframe, new in v0.66</li><li><span class="mono">0:20</span> The same page at 390 px</li><li><span class="mono">0:27</span> Playground: compile and run live</li><li><span class="mono">0:40</span> velith prove: 18 theorems, 180 steps</li><li><span class="mono">0:57</span> velith explain --check and the stale-claim test</li><li><span class="mono">1:10</span> Links and proof scope</li></ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="Box cut-card portrait" id="cut-1-v">
+        <div class="Box-header cut-head">
+          <span class="Label Label--accent">Vertical cut</span>
+          <strong>1080×1920 · 30 fps</strong>
+          <span class="Counter" title="real duration">1:19.0</span>
+        </div>
+        <div class="Box-body cut-body">
+          <div class="video-shell">
+            <video class="watch-video" controls preload="metadata" playsinline poster="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png"
+                   width="1080" height="1920" data-cut="video-1-v" data-expected-duration="79"
+                   aria-label="Velith v0.66.0 — Vertical cut, 1080×1920, 1:19.0">
+              <source src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4" type="video/mp4">
+              <div class="flash flash-warn">This browser cannot play MP4. <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4">Download the Vertical MP4</a>.</div>
+            </video>
+          </div>
+          <p class="cut-meta color-fg-muted text-small">
+            Real duration <strong>1:19.0</strong> · 1080×1920 · H264 yuv420p · AAC 2ch 48000 Hz · 10.5 MiB.
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4">Download MP4</a>.
+          </p>
+          <div class="cut-files text-small">
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.md">listing.md</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.json">listing.json</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4">MP4 (10.5 MiB)</a>
+          </div>
+          <details class="listing-details">
+            <summary>Listing text · vertical cut (Markdown)</summary>
+            <div class="listing-scroll" tabindex="0" role="region" aria-label="Velith v0.66.0 Vertical listing text">
+              <pre class="listing-text"># YouTube listing — Velith v0.66.0 — Draw it. Prove it. #shorts
+
+- **Video ID:** `velith-v0.66.0-vertical`
+- **Orientation / cut:** vertical
+- **Video file:** `velith-v0.66.0-vertical-1080x1920.mp4` (1080x1920, 30 fps, 79.0 s)
+- **Thumbnail:** `thumbnail.png` (1280x720 PNG, made from Primer HTML/CSS scene `scenes/thumb-velith.html`)
+- **Category:** Science &amp; Technology (id 28) · **Language:** en · **Made for kids:** no
+- **Suggested visibility:** `unlisted` (review first, then set public in YouTube Studio or pass `--privacy public` to the upload script)
+- **Tags (15, 186/500 chars):** velith, opencodepers, programming language, proof checker, theorem prover, formal verification, webassembly, wasm, canvas animation, playground, compiler, v0.66.0, real footage, tech demo, 23 Dec 2026
+
+## Title
+
+```
+Velith v0.66.0 — Draw it. Prove it. #shorts
+```
+
+## Description (copy everything inside the block, without the fences)
+
+```text
+Velith is a language for apps that draw and prove things. Every frame in this video is real footage of Velith v0.66.0 (released 23 Dec 2026): the live site drawing with a real pointer, the playground compiling and running a real Velith program in the browser, and the v0.66.0 release tarball running velith prove and velith explain --check in a terminal.
+
+Filmed version: Velith v0.66.0
+Repo: https://github.com/opencodepers/velith
+Release: https://github.com/opencodepers/velith/releases/tag/v0.66.0
+Live site: https://opencodepers.github.io/velith/
+
+What you see:
+- flow.html: 156 particles on a 2D canvas, driven by real mouse input (1440x810 viewport), then the same page at its native 390x844 mobile viewport. The two desktop flow shots zoom into the real canvas and play at 0.5x slow motion so the particles are readable; the 390x844 mobile clip plays at real-time 30 fps. Both disclosures are on screen.
+- orbit.html (new in v0.66): a wireframe cube (8 vertices) and a 96-point surface cloud, with list element assignment updating each projection in place; pointer-driven rotation; orbit.wasm built in Velith.
+- playground.html: the Map and Set preset was selected, then Run was clicked. The page reports: Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B (this capture; timings and sizes can vary per run).
+- velith prove stdlib/mathproof.vel demos/mathx.vel, installed from the v0.66.0 release tarball: checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms. Exit 0. Checker 306.9 ms and kernel compile 493.0 ms are from this run and vary.
+- velith explain --check: 227 claims (16 theorems) in stdlib/mathproof.explain.txt plus 21 claims (2 theorems) in demos/mathx.explain.txt, 248 claims total, exit 0. In a copy, one doc comment for sum_to was edited; the same check then named the stale claim and exited 1 with error[P012].
+
+Proof scope, stated plainly: these 18 theorems are over Nat and List&lt;Nat&gt; (append, reverse, add, map, sum, mul). This is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.
+
+Footage notes: real screen captures of the live site and a real PTY transcript of the installed v0.66.0 tarball; no stock footage, no AI-generated images. Terminal output lines are paced for readability, in real output order. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.
+
+Vertical cut, 1080x1920. Chapters
+0:00 Draw it. Prove it.
+0:04 Flow field, drawn every frame
+0:13 Orbit wireframe, new in v0.66
+0:19 The same page at 390 px
+0:27 Playground: compile and run live
+0:41 velith prove: 18 theorems, 180 steps
+0:58 velith explain --check and the stale-claim test
+1:12 Links and proof scope
+
+Files in this upload: velith-v0.66.0-vertical-1080x1920.mp4 (1080x1920, 30 fps, 1:19.0).
+```
+
+## Chapters
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Draw it. Prove it. |
+| 0:04 | Flow field, drawn every frame |
+| 0:13 | Orbit wireframe, new in v0.66 |
+| 0:19 | The same page at 390 px |
+| 0:27 | Playground: compile and run live |
+| 0:41 | velith prove: 18 theorems, 180 steps |
+| 0:58 | velith explain --check and the stale-claim test |
+| 1:12 | Links and proof scope |
+
+## Sources filmed (exact versions)
+
+- Velith **v0.66.0** (release tag `v0.66.0`, https://github.com/opencodepers/velith/releases/tag/v0.66.0); `velith --version` printed `velith 0.66.0` from the release tarball.
+- Live site filmed at https://opencodepers.github.io/velith/ (flow.html, orbit.html, mobile flow.html, playground.html).
+- Proof run on this capture: checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms (exit 0).
+- Explain run: 227 + 21 = 248 claims, exit 0; edited-copy stale test: exit 1, `error[P012]` on `description sum_to`.
+
+## Files
+
+- `velith-v0.66.0-horizontal-1080p.mp4` — 1920x1080, 30 fps, 76.5 s
+- `velith-v0.66.0-vertical-1080x1920.mp4` — 1080x1920, 30 fps, 79.0 s
+- `thumbnail.png` — 1280x720
+- `listing.horizontal.md` / `.json`, `listing.vertical.md` / `.json`
+- `velith-v0.66.0-horizontal-1080p.wav`, `velith-v0.66.0-vertical-1080x1920.wav` — original generated audio stems (in-studio synth)
+- Source scenes: `scenes/velith-horizontal.html`, `scenes/velith-vertical.html`, `scenes/thumb-velith.html`; captures under `captures/velith/` and `clips/velith-*`.
+
+## Upload
+
+The channel's Google account (`cudic.games@gmail.com`) is locked, so nothing was uploaded. When the account is back, export the saved OAuth sign-in to a token file (see `README.md`) and run one command:
+
+```bash
+node scripts/upload-youtube.mjs --listing out/video-1-velith/listing.vertical.json --credentials ~/.config/opencodepers-studio/youtube-token.json
+```
+
+Add `--dry-run` to validate the listing and files without touching YouTube. Add `--privacy public` only after reviewing at `--privacy unlisted`.
+
+## Truthfulness notes
+
+- Real captures only: Playwright/CDP screen capture of the live site plus a real PTY transcript from the installed v0.66.0 release tarball; no stock footage, no AI images.
+- The two desktop flow.html shots (hook and Flow field section) are zoomed into the real canvas and played at 0.5x slow motion; the pointer ring follows the recorded real pointer path at the same slowed time. The 390x844 mobile clip is real-time 30 fps. This is stated on screen in the badge and caption notes.
+- Numbers on screen come from this capture: playground Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B; prove checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms; explain 227+21 claims. Timings vary per run.
+- Terminal lines are paced for readability (0.17 s per prove line, 0.24 s per explain line) in real output order; the summary line and error line are shown verbatim.
+- Proof scope is limited to 18 theorems over Nat and List&lt;Nat&gt;; it is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.
+- The stale-claim test edits one doc comment for sum_to in a copy of the explanation file; repo sources are not modified.
+- Music is generated from scratch in-studio (sine/triangle synthesis); no third-party audio. No voiceover.
+- The two cuts share the same title/description text except the title on the vertical cut adds #shorts and the chapters follow that cut's timings.
+</pre>
+            </div>
+            <p class="text-small color-fg-muted mb-0">Also available as <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.md">velith-v0.66.0-listing.vertical.md</a> and <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.json">velith-v0.66.0-listing.vertical.json</a>.</p>
+          </details>
+          <details class="chapters-details">
+            <summary>Chapters · vertical cut</summary>
+            <ol class="chapters text-small"><li><span class="mono">0:00</span> Draw it. Prove it.</li><li><span class="mono">0:04</span> Flow field, drawn every frame</li><li><span class="mono">0:13</span> Orbit wireframe, new in v0.66</li><li><span class="mono">0:19</span> The same page at 390 px</li><li><span class="mono">0:27</span> Playground: compile and run live</li><li><span class="mono">0:41</span> velith prove: 18 theorems, 180 steps</li><li><span class="mono">0:58</span> velith explain --check and the stale-claim test</li><li><span class="mono">1:12</span> Links and proof scope</li></ol>
+          </details>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="Box video-section" id="video-2" aria-labelledby="video-2-title">
+    <div class="Box-header video-head">
+      <span class="Label Label--accent">Video 2</span>
+      <h2 class="h2 mb-0" id="video-2-title">Gouge + OpenEmber <span class="color-fg-muted f5 text-normal">— Sculpt. Burn. Render.</span></h2>
+      <div class="head-labels">
+        <span class="Label">Horizontal 0:52.5</span>
+        <span class="Label">Vertical 0:53.5</span>
+      </div>
+    </div>
+    <div class="Box-body">
+      <div class="video-intro">
+        <a class="thumb-link" href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png" title="Open the 1280×720 thumbnail PNG">
+          <img class="thumb-img" src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png" width="1280" height="720" alt="Gouge + OpenEmber thumbnail: Sculpt. Burn. Render." data-thumb="2">
+        </a>
+        <div class="intro-text">
+          <p class="intro-lede">Real renders from Gouge v1.10.0 and OpenEmber v0.28.0: a sculpt that grows to 574,696 triangles, a 48-frame turntable, baked maps, and a 64³ fireball rendered to 60 PNG frames.</p>
+          <p class="color-fg-muted text-small mb-2">Filmed: Gouge v1.10.0 (official Linux binary) + OpenEmber v0.28.0 (built from source, lavapipe Vulkan) · 23 Dec 2026</p>
+          <p class="text-small mb-2">
+            <span class="Label">thumbnail.png</span> 1280×720 · PNG · 468.6 KiB —
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png">download thumbnail</a>
+          </p>
+          <p class="text-small color-fg-muted mb-0">Every frame is real footage from the named app versions. No stock footage, no AI images. Music is generated in-studio. YouTube upload is not done yet (see the note above and the publish plan).</p>
+        </div>
+      </div>
+      <div class="video-grid">
+        
+      <div class="Box cut-card landscape" id="cut-2-h">
+        <div class="Box-header cut-head">
+          <span class="Label Label--accent">Horizontal cut</span>
+          <strong>1920×1080 · 30 fps</strong>
+          <span class="Counter" title="real duration">0:52.5</span>
+        </div>
+        <div class="Box-body cut-body">
+          <div class="video-shell">
+            <video class="watch-video" controls preload="metadata" playsinline poster="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png"
+                   width="1920" height="1080" data-cut="video-2-h" data-expected-duration="52.5"
+                   aria-label="Gouge + OpenEmber — Horizontal cut, 1920×1080, 0:52.5">
+              <source src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4" type="video/mp4">
+              <div class="flash flash-warn">This browser cannot play MP4. <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4">Download the Horizontal MP4</a>.</div>
+            </video>
+          </div>
+          <p class="cut-meta color-fg-muted text-small">
+            Real duration <strong>0:52.5</strong> · 1920×1080 · H264 yuv420p · AAC 2ch 48000 Hz · 8.3 MiB.
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4">Download MP4</a>.
+          </p>
+          <div class="cut-files text-small">
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.md">listing.md</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.json">listing.json</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4">MP4 (8.3 MiB)</a>
+          </div>
+          <details class="listing-details">
+            <summary>Listing text · horizontal cut (Markdown)</summary>
+            <div class="listing-scroll" tabindex="0" role="region" aria-label="Gouge + OpenEmber Horizontal listing text">
+              <pre class="listing-text"># YouTube listing — Sculpt 574,696 triangles + render a 64-cubed fireball — Gouge v1.10.0 &amp; OpenEmber v0.28.0
+
+- **Video ID:** `gouge-openember-horizontal`
+- **Orientation / cut:** horizontal
+- **Video file:** `gouge-openember-horizontal-1080p.mp4` (1920x1080, 30 fps, 52.5 s)
+- **Thumbnail:** `thumbnail.png` (1280x720 PNG, made from Primer HTML/CSS scene `scenes/thumb-tools.html`)
+- **Category:** Science &amp; Technology (id 28) · **Language:** en · **Made for kids:** no
+- **Suggested visibility:** `unlisted` (review first, then set public in YouTube Studio or pass `--privacy public` to the upload script)
+- **Tags (16, 182/500 chars):** gouge, openember, opencodepers, 3d sculpting, voxel sculpting, sparse voxels, fluid simulation, fire simulation, smoke simulation, volumetric rendering, vfx, rust, vulkan, 3d art, render, tech demo
+
+## Title
+
+```
+Sculpt 574,696 triangles + render a 64-cubed fireball — Gouge v1.10.0 &amp; OpenEmber v0.28.0
+```
+
+## Description (copy everything inside the block, without the fences)
+
+```text
+Real renders from two opencodepers 3D tools: Gouge v1.10.0 (sculpting tens of millions of polygons with sparse voxels) and OpenEmber v0.28.0 (volumetric fluid simulation and rendering). No stock footage, no AI-generated images: every frame comes from a real tool run.
+
+Filmed versions:
+Gouge v1.10.0 — repo: https://github.com/opencodepers/gouge — release: https://github.com/opencodepers/gouge/releases/tag/v1.10.0
+OpenEmber v0.28.0 — repo: https://github.com/opencodepers/openember — release: https://github.com/opencodepers/openember/releases/tag/v0.28.0
+
+What you see:
+- Gouge: a base head (gouge new --shape head --res 224) plus 11 real brush stroke groups from the repo's examples/strokes/stone.json, applied with gouge brush. Five real clay renders at 800x800: the head grows from 571,224 triangles (0/11 stroke groups) to 571,264 (3/11), 574,700 (6/11), 574,700 (9/11) and 574,696 triangles (11/11). Final: 287,350 vertices, 7,180 active sparse blocks, resolution 224 (voxel 0.446 mm).
+- Gouge turntable and bakes: a 48-frame 800x800 clay turntable rendered from the final sculpt, plus 512x512 normal and ambient-occlusion bakes from the same real sculpt.
+- OpenEmber: the fireball-64.ember project simulated and rendered on a 64-cubed grid at 60 project fps: 1 substep, 12 pressure iterations, buoyancy 1, vorticity confinement 3, turbulence 0.85, fuel 2.4, temperature 3.2, emitter duration 0.11 s. Node graph saved by the tool: Simulation, Shape, Emitter 1, Render. The run produced 60 real PNG frames (fireball_0018.png through fireball_0077.png) at 800x450.
+
+How it was run on this machine: Gouge is the official v1.10.0 Linux binary. The official OpenEmber v0.28.0 Linux binary needs GLIBC 2.43 and this VM has 2.39, so openember-cli was built from the v0.28.0 source with Rust 1.95.0 and rendered on lavapipe (CPU Vulkan 25.2.8).
+
+Playback notes: the OpenEmber shot loops the bright burn frames 18-47 (of 60 captured frames) at 30 fps, which is 0.5x speed, ping-pong; the contact sheet shows real frames 20, 35, 50 and 65. It is not the full 60-frame sequence played linearly. Gouge stages are real separate renders from the same stroke sequence. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.
+
+Chapters
+0:00 Sculpt. Burn. Render.
+0:04 Gouge: base head to 574,696 triangles
+0:17 Gouge: 48-frame turntable and baked maps
+0:25 OpenEmber: a 64-cubed fireball
+0:37 OpenEmber: 60 frames, four real nodes
+0:45 Links and real-render notes
+
+Files in this upload: gouge-openember-horizontal-1080p.mp4 (1920x1080, 30 fps, 0:52.5).
+```
+
+## Chapters
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Sculpt. Burn. Render. |
+| 0:04 | Gouge: base head to 574,696 triangles |
+| 0:17 | Gouge: 48-frame turntable and baked maps |
+| 0:25 | OpenEmber: a 64-cubed fireball |
+| 0:37 | OpenEmber: 60 frames, four real nodes |
+| 0:45 | Links and real-render notes |
+
+## Sources filmed (exact versions)
+
+- **Gouge v1.10.0** — official Linux binary, `gouge 1.10.0` (https://github.com/opencodepers/gouge/releases/tag/v1.10.0).
+- **OpenEmber v0.28.0** — `openember-cli 0.28.0` built from the v0.28.0 source with Rust 1.95.0, rendered on lavapipe CPU Vulkan 25.2.8 (https://github.com/opencodepers/openember/releases/tag/v0.28.0). The official binary needs GLIBC 2.43; this VM has 2.39.
+
+## Files
+
+- `gouge-openember-horizontal-1080p.mp4` — 1920x1080, 30 fps, 52.5 s
+- `gouge-openember-vertical-1080x1920.mp4` — 1080x1920, 30 fps, 53.5 s
+- `thumbnail.png` — 1280x720
+- `listing.horizontal.md` / `.json`, `listing.vertical.md` / `.json`
+- `gouge-openember-horizontal-1080p.wav`, `gouge-openember-vertical-1080x1920.wav` — original generated audio stems (in-studio synth)
+- Source scenes: `scenes/tools-horizontal.html`, `scenes/tools-vertical.html`, `scenes/thumb-tools.html`; captures under `captures/tools/` and `clips/gouge-*`, `clips/openember-fireball/`.
+
+## Upload
+
+The channel's Google account (`cudic.games@gmail.com`) is locked, so nothing was uploaded. When the account is back, export the saved OAuth sign-in to a token file (see `README.md`) and run one command:
+
+```bash
+node scripts/upload-youtube.mjs --listing out/video-2-3d-tools/listing.horizontal.json --credentials ~/.config/opencodepers-studio/youtube-token.json
+```
+
+Add `--dry-run` to validate the listing and files without touching YouTube. Add `--privacy public` only after reviewing at `--privacy unlisted`.
+
+## Truthfulness notes
+
+- Real renders only: every Gouge frame is a PNG rendered by the official Gouge v1.10.0 binary; every OpenEmber frame is a PNG rendered by openember-cli v0.28.0 built from source on this VM; no stock footage, no AI images.
+- Gouge sculpt: base head plus 11 real stroke groups from the repo's examples/strokes/stone.json. It is a reproducible stroke-spec sculpt, not a hand-sculpted artwork. Triangle/vertex/block counts are read from the tool's own stage output.
+- OpenEmber fireball-64.ember: 64x64x64 grid, 60 project fps, 12 pressure iterations, emitter duration 0.11 s. The run produced 60 PNG frames, 18..77, at 800x450.
+- OpenEmber playback in the video loops the bright burn frames 18-47 at 30 fps = 0.5x speed (ping-pong); it is not the full 60-frame run played linearly. The contact sheet shows real frames 20, 35, 50 and 65.
+- Gouge stages are real separate renders of the same sculpt after 0, 3, 6, 9 and 11 stroke groups, shown as crossfaded stills; the turntable is 48 real frames played at 30 fps with the last frame held across the 3.23 s clip.
+- Music is generated from scratch in-studio (sine/triangle synthesis); no third-party audio. No voiceover.
+- The two cuts share the same description text; the vertical title adds #shorts and the chapters follow that cut's timings.
+</pre>
+            </div>
+            <p class="text-small color-fg-muted mb-0">Also available as <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.md">gouge-openember-listing.horizontal.md</a> and <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.json">gouge-openember-listing.horizontal.json</a>.</p>
+          </details>
+          <details class="chapters-details">
+            <summary>Chapters · horizontal cut</summary>
+            <ol class="chapters text-small"><li><span class="mono">0:00</span> Sculpt. Burn. Render.</li><li><span class="mono">0:04</span> Gouge: base head to 574,696 triangles</li><li><span class="mono">0:17</span> Gouge: 48-frame turntable and baked maps</li><li><span class="mono">0:25</span> OpenEmber: a 64-cubed fireball</li><li><span class="mono">0:37</span> OpenEmber: 60 frames, four real nodes</li><li><span class="mono">0:45</span> Links and real-render notes</li></ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="Box cut-card portrait" id="cut-2-v">
+        <div class="Box-header cut-head">
+          <span class="Label Label--accent">Vertical cut</span>
+          <strong>1080×1920 · 30 fps</strong>
+          <span class="Counter" title="real duration">0:53.5</span>
+        </div>
+        <div class="Box-body cut-body">
+          <div class="video-shell">
+            <video class="watch-video" controls preload="metadata" playsinline poster="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png"
+                   width="1080" height="1920" data-cut="video-2-v" data-expected-duration="53.5"
+                   aria-label="Gouge + OpenEmber — Vertical cut, 1080×1920, 0:53.5">
+              <source src="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4" type="video/mp4">
+              <div class="flash flash-warn">This browser cannot play MP4. <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4">Download the Vertical MP4</a>.</div>
+            </video>
+          </div>
+          <p class="cut-meta color-fg-muted text-small">
+            Real duration <strong>0:53.5</strong> · 1080×1920 · H264 yuv420p · AAC 2ch 48000 Hz · 8.9 MiB.
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4">Download MP4</a>.
+          </p>
+          <div class="cut-files text-small">
+            <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.md">listing.md</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.json">listing.json</a> · <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4">MP4 (8.9 MiB)</a>
+          </div>
+          <details class="listing-details">
+            <summary>Listing text · vertical cut (Markdown)</summary>
+            <div class="listing-scroll" tabindex="0" role="region" aria-label="Gouge + OpenEmber Vertical listing text">
+              <pre class="listing-text"># YouTube listing — Sculpt. Burn. Render. — Gouge + OpenEmber #shorts
+
+- **Video ID:** `gouge-openember-vertical`
+- **Orientation / cut:** vertical
+- **Video file:** `gouge-openember-vertical-1080x1920.mp4` (1080x1920, 30 fps, 53.5 s)
+- **Thumbnail:** `thumbnail.png` (1280x720 PNG, made from Primer HTML/CSS scene `scenes/thumb-tools.html`)
+- **Category:** Science &amp; Technology (id 28) · **Language:** en · **Made for kids:** no
+- **Suggested visibility:** `unlisted` (review first, then set public in YouTube Studio or pass `--privacy public` to the upload script)
+- **Tags (16, 182/500 chars):** gouge, openember, opencodepers, 3d sculpting, voxel sculpting, sparse voxels, fluid simulation, fire simulation, smoke simulation, volumetric rendering, vfx, rust, vulkan, 3d art, render, tech demo
+
+## Title
+
+```
+Sculpt. Burn. Render. — Gouge + OpenEmber #shorts
+```
+
+## Description (copy everything inside the block, without the fences)
+
+```text
+Real renders from two opencodepers 3D tools: Gouge v1.10.0 (sculpting tens of millions of polygons with sparse voxels) and OpenEmber v0.28.0 (volumetric fluid simulation and rendering). No stock footage, no AI-generated images: every frame comes from a real tool run.
+
+Filmed versions:
+Gouge v1.10.0 — repo: https://github.com/opencodepers/gouge — release: https://github.com/opencodepers/gouge/releases/tag/v1.10.0
+OpenEmber v0.28.0 — repo: https://github.com/opencodepers/openember — release: https://github.com/opencodepers/openember/releases/tag/v0.28.0
+
+What you see:
+- Gouge: a base head (gouge new --shape head --res 224) plus 11 real brush stroke groups from the repo's examples/strokes/stone.json, applied with gouge brush. Five real clay renders at 800x800: the head grows from 571,224 triangles (0/11 stroke groups) to 571,264 (3/11), 574,700 (6/11), 574,700 (9/11) and 574,696 triangles (11/11). Final: 287,350 vertices, 7,180 active sparse blocks, resolution 224 (voxel 0.446 mm).
+- Gouge turntable and bakes: a 48-frame 800x800 clay turntable rendered from the final sculpt, plus 512x512 normal and ambient-occlusion bakes from the same real sculpt.
+- OpenEmber: the fireball-64.ember project simulated and rendered on a 64-cubed grid at 60 project fps: 1 substep, 12 pressure iterations, buoyancy 1, vorticity confinement 3, turbulence 0.85, fuel 2.4, temperature 3.2, emitter duration 0.11 s. Node graph saved by the tool: Simulation, Shape, Emitter 1, Render. The run produced 60 real PNG frames (fireball_0018.png through fireball_0077.png) at 800x450.
+
+How it was run on this machine: Gouge is the official v1.10.0 Linux binary. The official OpenEmber v0.28.0 Linux binary needs GLIBC 2.43 and this VM has 2.39, so openember-cli was built from the v0.28.0 source with Rust 1.95.0 and rendered on lavapipe (CPU Vulkan 25.2.8).
+
+Playback notes: the OpenEmber shot loops the bright burn frames 18-47 (of 60 captured frames) at 30 fps, which is 0.5x speed, ping-pong; the contact sheet shows real frames 20, 35, 50 and 65. It is not the full 60-frame sequence played linearly. Gouge stages are real separate renders from the same stroke sequence. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.
+
+Vertical cut, 1080x1920. Chapters
+0:00 Sculpt. Burn. Render.
+0:04 Gouge: base head to 574,696 triangles
+0:17 Gouge: 48-frame turntable and baked maps
+0:25 OpenEmber: a 64-cubed fireball
+0:38 OpenEmber: 60 frames, four real nodes
+0:46 Links and real-render notes
+
+Files in this upload: gouge-openember-vertical-1080x1920.mp4 (1080x1920, 30 fps, 0:53.5).
+```
+
+## Chapters
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Sculpt. Burn. Render. |
+| 0:04 | Gouge: base head to 574,696 triangles |
+| 0:17 | Gouge: 48-frame turntable and baked maps |
+| 0:25 | OpenEmber: a 64-cubed fireball |
+| 0:38 | OpenEmber: 60 frames, four real nodes |
+| 0:46 | Links and real-render notes |
+
+## Sources filmed (exact versions)
+
+- **Gouge v1.10.0** — official Linux binary, `gouge 1.10.0` (https://github.com/opencodepers/gouge/releases/tag/v1.10.0).
+- **OpenEmber v0.28.0** — `openember-cli 0.28.0` built from the v0.28.0 source with Rust 1.95.0, rendered on lavapipe CPU Vulkan 25.2.8 (https://github.com/opencodepers/openember/releases/tag/v0.28.0). The official binary needs GLIBC 2.43; this VM has 2.39.
+
+## Files
+
+- `gouge-openember-horizontal-1080p.mp4` — 1920x1080, 30 fps, 52.5 s
+- `gouge-openember-vertical-1080x1920.mp4` — 1080x1920, 30 fps, 53.5 s
+- `thumbnail.png` — 1280x720
+- `listing.horizontal.md` / `.json`, `listing.vertical.md` / `.json`
+- `gouge-openember-horizontal-1080p.wav`, `gouge-openember-vertical-1080x1920.wav` — original generated audio stems (in-studio synth)
+- Source scenes: `scenes/tools-horizontal.html`, `scenes/tools-vertical.html`, `scenes/thumb-tools.html`; captures under `captures/tools/` and `clips/gouge-*`, `clips/openember-fireball/`.
+
+## Upload
+
+The channel's Google account (`cudic.games@gmail.com`) is locked, so nothing was uploaded. When the account is back, export the saved OAuth sign-in to a token file (see `README.md`) and run one command:
+
+```bash
+node scripts/upload-youtube.mjs --listing out/video-2-3d-tools/listing.vertical.json --credentials ~/.config/opencodepers-studio/youtube-token.json
+```
+
+Add `--dry-run` to validate the listing and files without touching YouTube. Add `--privacy public` only after reviewing at `--privacy unlisted`.
+
+## Truthfulness notes
+
+- Real renders only: every Gouge frame is a PNG rendered by the official Gouge v1.10.0 binary; every OpenEmber frame is a PNG rendered by openember-cli v0.28.0 built from source on this VM; no stock footage, no AI images.
+- Gouge sculpt: base head plus 11 real stroke groups from the repo's examples/strokes/stone.json. It is a reproducible stroke-spec sculpt, not a hand-sculpted artwork. Triangle/vertex/block counts are read from the tool's own stage output.
+- OpenEmber fireball-64.ember: 64x64x64 grid, 60 project fps, 12 pressure iterations, emitter duration 0.11 s. The run produced 60 PNG frames, 18..77, at 800x450.
+- OpenEmber playback in the video loops the bright burn frames 18-47 at 30 fps = 0.5x speed (ping-pong); it is not the full 60-frame run played linearly. The contact sheet shows real frames 20, 35, 50 and 65.
+- Gouge stages are real separate renders of the same sculpt after 0, 3, 6, 9 and 11 stroke groups, shown as crossfaded stills; the turntable is 48 real frames played at 30 fps with the last frame held across the 3.23 s clip.
+- Music is generated from scratch in-studio (sine/triangle synthesis); no third-party audio. No voiceover.
+- The two cuts share the same description text; the vertical title adds #shorts and the chapters follow that cut's timings.
+</pre>
+            </div>
+            <p class="text-small color-fg-muted mb-0">Also available as <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.md">gouge-openember-listing.vertical.md</a> and <a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.json">gouge-openember-listing.vertical.json</a>.</p>
+          </details>
+          <details class="chapters-details">
+            <summary>Chapters · vertical cut</summary>
+            <ol class="chapters text-small"><li><span class="mono">0:00</span> Sculpt. Burn. Render.</li><li><span class="mono">0:04</span> Gouge: base head to 574,696 triangles</li><li><span class="mono">0:17</span> Gouge: 48-frame turntable and baked maps</li><li><span class="mono">0:25</span> OpenEmber: a 64-cubed fireball</li><li><span class="mono">0:38</span> OpenEmber: 60 frames, four real nodes</li><li><span class="mono">0:46</span> Links and real-render notes</li></ol>
+          </details>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="Box" id="files" aria-labelledby="files-title">
+    <div class="Box-header">
+      <h2 class="h3 mb-0" id="files-title">All public files</h2>
+      <span class="Label">14 release assets · 38.1 MiB</span>
+    </div>
+    <div class="Box-body">
+      <p class="text-small color-fg-muted">Direct links from the <a href="https://github.com/opencodepers/video-studio/releases/tag/videos-2026-12-23">videos-2026-12-23 release</a> on <a href="https://github.com/opencodepers/video-studio">opencodepers/video-studio</a>. Each URL returns the exact file with its real byte size.</p>
+      <div class="asset-table-wrap">
+        <table class="asset-table">
+          <thead><tr><th scope="col">File</th><th scope="col" class="text-right">Size</th><th scope="col">Kind</th></tr></thead>
+          <tbody>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-horizontal-1080p.mp4">velith-v0.66.0-horizontal-1080p.mp4</a></td><td class="text-right mono">9.6 MiB</td><td class="file-kind color-fg-muted">MP4 video</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-vertical-1080x1920.mp4">velith-v0.66.0-vertical-1080x1920.mp4</a></td><td class="text-right mono">10.5 MiB</td><td class="file-kind color-fg-muted">MP4 video</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-thumbnail.png">velith-v0.66.0-thumbnail.png</a></td><td class="text-right mono">253.3 KiB</td><td class="file-kind color-fg-muted">PNG thumbnail</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.md">velith-v0.66.0-listing.horizontal.md</a></td><td class="text-right mono">7.1 KiB</td><td class="file-kind color-fg-muted">Markdown listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.md">velith-v0.66.0-listing.vertical.md</a></td><td class="text-right mono">7.0 KiB</td><td class="file-kind color-fg-muted">Markdown listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.horizontal.json">velith-v0.66.0-listing.horizontal.json</a></td><td class="text-right mono">5.3 KiB</td><td class="file-kind color-fg-muted">JSON listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/velith-v0.66.0-listing.vertical.json">velith-v0.66.0-listing.vertical.json</a></td><td class="text-right mono">5.2 KiB</td><td class="file-kind color-fg-muted">JSON listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-horizontal-1080p.mp4">gouge-openember-horizontal-1080p.mp4</a></td><td class="text-right mono">8.3 MiB</td><td class="file-kind color-fg-muted">MP4 video</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-vertical-1080x1920.mp4">gouge-openember-vertical-1080x1920.mp4</a></td><td class="text-right mono">8.9 MiB</td><td class="file-kind color-fg-muted">MP4 video</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-thumbnail.png">gouge-openember-thumbnail.png</a></td><td class="text-right mono">468.6 KiB</td><td class="file-kind color-fg-muted">PNG thumbnail</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.md">gouge-openember-listing.horizontal.md</a></td><td class="text-right mono">6.6 KiB</td><td class="file-kind color-fg-muted">Markdown listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.md">gouge-openember-listing.vertical.md</a></td><td class="text-right mono">6.6 KiB</td><td class="file-kind color-fg-muted">Markdown listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.horizontal.json">gouge-openember-listing.horizontal.json</a></td><td class="text-right mono">6.3 KiB</td><td class="file-kind color-fg-muted">JSON listing</td></tr>
+<tr><td class="mono file-name"><a href="https://github.com/opencodepers/video-studio/releases/download/videos-2026-12-23/gouge-openember-listing.vertical.json">gouge-openember-listing.vertical.json</a></td><td class="text-right mono">6.3 KiB</td><td class="file-kind color-fg-muted">JSON listing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="watch-footer">
+    <p>Source, scenes and capture scripts: <a href="https://github.com/opencodepers/video-studio">github.com/opencodepers/video-studio</a>. Publish plan: <a href="https://github.com/opencodepers/video-studio/blob/main/studio/PUBLISH.md">PUBLISH.md</a>. Watch page: <a href="https://opencodepers.github.io/studio/watch.html">https://opencodepers.github.io/studio/watch.html</a>.</p>
+    <p>Every claim on screen comes from a real capture or render of the named version. Velith proof scope: 18 theorems over Nat and List&lt;Nat&gt; only. Music is generated from scratch in-studio.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var KEY = "opencodepers-watch-theme";
+    function apply(mode) {
+      document.documentElement.setAttribute("data-color-mode", mode);
+      var btns = document.querySelectorAll("[data-theme-set]");
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-theme-set") === mode ? "true" : "false");
+    }
+    function ready() {
+      var btns = document.querySelectorAll("[data-theme-set]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var mode = this.getAttribute("data-theme-set");
+          try { localStorage.setItem(KEY, mode); } catch (e) {}
+          apply(mode);
+        });
+      }
+      var cur = document.documentElement.getAttribute("data-color-mode") || "dark";
+      apply(cur);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+  })();
+</script>
+</body>
+</html>
