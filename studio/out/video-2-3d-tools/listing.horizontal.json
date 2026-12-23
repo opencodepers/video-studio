@@ -1,0 +1,147 @@
+{
+  "categoryId": "28",
+  "categoryName": "Science & Technology",
+  "defaultLanguage": "en",
+  "privacyStatus": "unlisted",
+  "madeForKids": false,
+  "tags": [
+    "gouge",
+    "openember",
+    "opencodepers",
+    "3d sculpting",
+    "voxel sculpting",
+    "sparse voxels",
+    "fluid simulation",
+    "fire simulation",
+    "smoke simulation",
+    "volumetric rendering",
+    "vfx",
+    "rust",
+    "vulkan",
+    "3d art",
+    "render",
+    "tech demo"
+  ],
+  "links": {
+    "gougeRepo": "https://github.com/opencodepers/gouge",
+    "gougeRelease": "https://github.com/opencodepers/gouge/releases/tag/v1.10.0",
+    "openemberRepo": "https://github.com/opencodepers/openember",
+    "openemberRelease": "https://github.com/opencodepers/openember/releases/tag/v0.28.0"
+  },
+  "versions": {
+    "filmed": "Gouge v1.10.0 + OpenEmber v0.28.0",
+    "gouge": {
+      "version": "gouge 1.10.0",
+      "release": "v1.10.0",
+      "releaseUrl": "https://github.com/opencodepers/gouge/releases/tag/v1.10.0",
+      "binary": "official v1.10.0 Linux binary",
+      "final": {
+        "triangles": 574696,
+        "vertices": 287350,
+        "activeBlocks": 7180,
+        "resolution": 224,
+        "voxelSizeMm": 0.446
+      },
+      "stages": [
+        {
+          "index": 0,
+          "strokeCount": 0,
+          "totalStrokes": 11,
+          "triangles": 571224,
+          "vertices": 285614,
+          "activeBlocks": 6988
+        },
+        {
+          "index": 1,
+          "strokeCount": 3,
+          "totalStrokes": 11,
+          "triangles": 571264,
+          "vertices": 285634,
+          "activeBlocks": 7004
+        },
+        {
+          "index": 2,
+          "strokeCount": 6,
+          "totalStrokes": 11,
+          "triangles": 574700,
+          "vertices": 287352,
+          "activeBlocks": 7078
+        },
+        {
+          "index": 3,
+          "strokeCount": 9,
+          "totalStrokes": 11,
+          "triangles": 574700,
+          "vertices": 287352,
+          "activeBlocks": 7088
+        },
+        {
+          "index": 4,
+          "strokeCount": 11,
+          "totalStrokes": 11,
+          "triangles": 574696,
+          "vertices": 287350,
+          "activeBlocks": 7180
+        }
+      ],
+      "turntableFrames": 48,
+      "bakes": [
+        "normal 512x512",
+        "ao 512x512"
+      ]
+    },
+    "openember": {
+      "version": "openember-cli 0.28.0",
+      "release": "v0.28.0",
+      "releaseUrl": "https://github.com/opencodepers/openember/releases/tag/v0.28.0",
+      "build": "built from v0.28.0 source with Rust 1.95.0; rendered on lavapipe CPU Vulkan 25.2.8 (official binary needs GLIBC 2.43)",
+      "grid": 64,
+      "projectFps": 60,
+      "pressureIterations": 12,
+      "emitterDurationSeconds": 0.11,
+      "grid3": "64x64x64",
+      "frameStart": 18,
+      "frameEnd": 77,
+      "frameCount": 60,
+      "width": 800,
+      "height": 450,
+      "loopFrames": "18-47 (of 60 captured frames) at 0.5x ping-pong"
+    }
+  },
+  "id": "gouge-openember-horizontal",
+  "orientation": "horizontal",
+  "title": "Sculpt 574,696 triangles + render a 64-cubed fireball — Gouge v1.10.0 & OpenEmber v0.28.0",
+  "description": "Real renders from two opencodepers 3D tools: Gouge v1.10.0 (sculpting tens of millions of polygons with sparse voxels) and OpenEmber v0.28.0 (volumetric fluid simulation and rendering). No stock footage, no AI-generated images: every frame comes from a real tool run.\n\nFilmed versions:\nGouge v1.10.0 — repo: https://github.com/opencodepers/gouge — release: https://github.com/opencodepers/gouge/releases/tag/v1.10.0\nOpenEmber v0.28.0 — repo: https://github.com/opencodepers/openember — release: https://github.com/opencodepers/openember/releases/tag/v0.28.0\n\nWhat you see:\n- Gouge: a base head (gouge new --shape head --res 224) plus 11 real brush stroke groups from the repo's examples/strokes/stone.json, applied with gouge brush. Five real clay renders at 800x800: the head grows from 571,224 triangles (0/11 stroke groups) to 571,264 (3/11), 574,700 (6/11), 574,700 (9/11) and 574,696 triangles (11/11). Final: 287,350 vertices, 7,180 active sparse blocks, resolution 224 (voxel 0.446 mm).\n- Gouge turntable and bakes: a 48-frame 800x800 clay turntable rendered from the final sculpt, plus 512x512 normal and ambient-occlusion bakes from the same real sculpt.\n- OpenEmber: the fireball-64.ember project simulated and rendered on a 64-cubed grid at 60 project fps: 1 substep, 12 pressure iterations, buoyancy 1, vorticity confinement 3, turbulence 0.85, fuel 2.4, temperature 3.2, emitter duration 0.11 s. Node graph saved by the tool: Simulation, Shape, Emitter 1, Render. The run produced 60 real PNG frames (fireball_0018.png through fireball_0077.png) at 800x450.\n\nHow it was run on this machine: Gouge is the official v1.10.0 Linux binary. The official OpenEmber v0.28.0 Linux binary needs GLIBC 2.43 and this VM has 2.39, so openember-cli was built from the v0.28.0 source with Rust 1.95.0 and rendered on lavapipe (CPU Vulkan 25.2.8).\n\nPlayback notes: the OpenEmber shot loops the bright burn frames 18-47 (of 60 captured frames) at 30 fps, which is 0.5x speed, ping-pong; the contact sheet shows real frames 20, 35, 50 and 65. It is not the full 60-frame sequence played linearly. Gouge stages are real separate renders from the same stroke sequence. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.\n\nChapters\n0:00 Sculpt. Burn. Render.\n0:04 Gouge: base head to 574,696 triangles\n0:17 Gouge: 48-frame turntable and baked maps\n0:25 OpenEmber: a 64-cubed fireball\n0:37 OpenEmber: 60 frames, four real nodes\n0:45 Links and real-render notes\n\nFiles in this upload: gouge-openember-horizontal-1080p.mp4 (1920x1080, 30 fps, 0:52.5).",
+  "videoFile": "gouge-openember-horizontal-1080p.mp4",
+  "thumbnailFile": "thumbnail.png",
+  "durationSeconds": 52.5,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "0:00",
+      "label": "Sculpt. Burn. Render."
+    },
+    {
+      "time": "0:04",
+      "label": "Gouge: base head to 574,696 triangles"
+    },
+    {
+      "time": "0:17",
+      "label": "Gouge: 48-frame turntable and baked maps"
+    },
+    {
+      "time": "0:25",
+      "label": "OpenEmber: a 64-cubed fireball"
+    },
+    {
+      "time": "0:37",
+      "label": "OpenEmber: 60 frames, four real nodes"
+    },
+    {
+      "time": "0:45",
+      "label": "Links and real-render notes"
+    }
+  ]
+}

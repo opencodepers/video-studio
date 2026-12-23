@@ -1,0 +1,105 @@
+{
+  "categoryId": "28",
+  "categoryName": "Science & Technology",
+  "defaultLanguage": "en",
+  "privacyStatus": "unlisted",
+  "madeForKids": false,
+  "tags": [
+    "velith",
+    "opencodepers",
+    "programming language",
+    "proof checker",
+    "theorem prover",
+    "formal verification",
+    "webassembly",
+    "wasm",
+    "canvas animation",
+    "playground",
+    "compiler",
+    "v0.66.0",
+    "real footage",
+    "tech demo",
+    "23 Dec 2026"
+  ],
+  "links": {
+    "repo": "https://github.com/opencodepers/velith",
+    "release": "https://github.com/opencodepers/velith/releases/tag/v0.66.0",
+    "live": "https://opencodepers.github.io/velith/"
+  },
+  "versions": {
+    "filmed": "Velith v0.66.0",
+    "releaseTag": "v0.66.0",
+    "releaseUrl": "https://github.com/opencodepers/velith/releases/tag/v0.66.0",
+    "versionLine": "velith 0.66.0",
+    "prove": {
+      "theoremCount": 18,
+      "stepCount": 180,
+      "checkerMs": 306.9,
+      "kernelMs": 493,
+      "exit": 0,
+      "summaryLine": "checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms"
+    },
+    "explain": {
+      "mathClaims": 227,
+      "mathTheorems": 16,
+      "demoClaims": 21,
+      "demoTheorems": 2,
+      "total": 248,
+      "exit": 0,
+      "staleExit": 1,
+      "staleError": "error[P012] on description sum_to"
+    },
+    "playground": {
+      "compileMs": 38,
+      "runMs": 2,
+      "lines": 15,
+      "wasmBytes": 12279,
+      "status": "Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B",
+      "preset": "Map and Set"
+    }
+  },
+  "id": "velith-v0.66.0-vertical",
+  "orientation": "vertical",
+  "title": "Velith v0.66.0 — Draw it. Prove it. #shorts",
+  "description": "Velith is a language for apps that draw and prove things. Every frame in this video is real footage of Velith v0.66.0 (released 23 Dec 2026): the live site drawing with a real pointer, the playground compiling and running a real Velith program in the browser, and the v0.66.0 release tarball running velith prove and velith explain --check in a terminal.\n\nFilmed version: Velith v0.66.0\nRepo: https://github.com/opencodepers/velith\nRelease: https://github.com/opencodepers/velith/releases/tag/v0.66.0\nLive site: https://opencodepers.github.io/velith/\n\nWhat you see:\n- flow.html: 156 particles on a 2D canvas, driven by real mouse input (1440x810 viewport), then the same page at its native 390x844 mobile viewport. The two desktop flow shots zoom into the real canvas and play at 0.5x slow motion so the particles are readable; the 390x844 mobile clip plays at real-time 30 fps. Both disclosures are on screen.\n- orbit.html (new in v0.66): a wireframe cube (8 vertices) and a 96-point surface cloud, with list element assignment updating each projection in place; pointer-driven rotation; orbit.wasm built in Velith.\n- playground.html: the Map and Set preset was selected, then Run was clicked. The page reports: Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B (this capture; timings and sizes can vary per run).\n- velith prove stdlib/mathproof.vel demos/mathx.vel, installed from the v0.66.0 release tarball: checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms. Exit 0. Checker 306.9 ms and kernel compile 493.0 ms are from this run and vary.\n- velith explain --check: 227 claims (16 theorems) in stdlib/mathproof.explain.txt plus 21 claims (2 theorems) in demos/mathx.explain.txt, 248 claims total, exit 0. In a copy, one doc comment for sum_to was edited; the same check then named the stale claim and exited 1 with error[P012].\n\nProof scope, stated plainly: these 18 theorems are over Nat and List<Nat> (append, reverse, add, map, sum, mul). This is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.\n\nFootage notes: real screen captures of the live site and a real PTY transcript of the installed v0.66.0 tarball; no stock footage, no AI-generated images. Terminal output lines are paced for readability, in real output order. Music is generated in-studio from sine and triangle waves (no third-party audio). No voiceover.\n\nVertical cut, 1080x1920. Chapters\n0:00 Draw it. Prove it.\n0:04 Flow field, drawn every frame\n0:13 Orbit wireframe, new in v0.66\n0:19 The same page at 390 px\n0:27 Playground: compile and run live\n0:41 velith prove: 18 theorems, 180 steps\n0:58 velith explain --check and the stale-claim test\n1:12 Links and proof scope\n\nFiles in this upload: velith-v0.66.0-vertical-1080x1920.mp4 (1080x1920, 30 fps, 1:19.0).",
+  "videoFile": "velith-v0.66.0-vertical-1080x1920.mp4",
+  "thumbnailFile": "thumbnail.png",
+  "durationSeconds": 79,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "0:00",
+      "label": "Draw it. Prove it."
+    },
+    {
+      "time": "0:04",
+      "label": "Flow field, drawn every frame"
+    },
+    {
+      "time": "0:13",
+      "label": "Orbit wireframe, new in v0.66"
+    },
+    {
+      "time": "0:19",
+      "label": "The same page at 390 px"
+    },
+    {
+      "time": "0:27",
+      "label": "Playground: compile and run live"
+    },
+    {
+      "time": "0:41",
+      "label": "velith prove: 18 theorems, 180 steps"
+    },
+    {
+      "time": "0:58",
+      "label": "velith explain --check and the stale-claim test"
+    },
+    {
+      "time": "1:12",
+      "label": "Links and proof scope"
+    }
+  ]
+}

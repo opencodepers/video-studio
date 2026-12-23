@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gouge + OpenEmber — vertical cut</title>
+<link rel="stylesheet" href="/assets/vendor/primer-primitives-dark.css">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/vendor/primer.css">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/scenes.css">
+<style>
+  .stage-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: opacity, transform; }
+  .fact-card.vsm { padding: 12px 18px; gap: 3px; }
+  .fact-card.vsm .fc-num { font-size: 44px; }
+  .fact-card.vsm .fc-lbl { font-size: 23px; }
+  .bake-card { flex: 1; display: flex; gap: 16px; align-items: center; background: var(--color-canvas-default); border: 1px solid var(--color-border-default); border-radius: 12px; padding: 14px; }
+  .bake-card img { width: 150px; height: 150px; border-radius: 8px; border: 1px solid var(--color-border-default); display: block; background: #010409; flex: none; }
+  .bake-card .bk-t { font-size: 29px; font-weight: 650; color: var(--color-fg-default); }
+  .bake-card .bk-s { margin-top: 6px; font-size: 24px; line-height: 1.36; color: var(--color-fg-muted); }
+  .tile { position: relative; width: 496px; height: 279px; border-radius: 10px; overflow: hidden; border: 2px solid var(--color-border-default); background: #010409; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .tile-lbl { position: absolute; left: 10px; bottom: 10px; }
+  .tile.active { border-color: var(--velith-orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--velith-orange) 30%, transparent); }
+  .tl-v .TimelineItem.tl { padding: 8px 0; margin-left: 26px; }
+  .tl-v .TimelineItem.tl:first-child { padding-top: 2px; } .tl-v .TimelineItem.tl:last-child { padding-bottom: 2px; }
+  .tl-v .TimelineItem.tl .TimelineItem-body { font-size: 32px; }
+  .tl-v .TimelineItem.tl .tl-sub { font-size: 25px; margin-top: 3px; }
+  .end-box .Box-header { padding: 12px 24px; display: flex; align-items: center; gap: 14px; }
+  .end-box .Box-body { padding: 6px 24px 10px; }
+  .end-box .lbl-row { display: flex; gap: 14px; align-items: flex-start; padding: 7px 0; border-top: 1px solid var(--color-border-default); }
+  .end-box .lbl-row:first-child { border-top: 0; }
+  .end-box .lbl-row .octicon { flex: none; margin-top: 6px; color: var(--brand-text, var(--color-fg-accent)); }
+  .end-box .lbl-row .tx { font-size: 28px; line-height: 1.4; color: var(--color-fg-default); }
+  .end-box .lbl-row .tx .mono { color: var(--color-fg-muted); font-size: 24px; }
+
+  /* vertical readability bumps: primary/secondary copy sized for a 390 px phone view */
+  .frame-v .badge-overlay { font-size: 25px !important; }
+  .frame-v .kicker { font-size: 29px; }
+  .frame-v .urlpill { font-size: 21px; height: 34px; }
+  .frame-v .capture-note { font-size: 28px; }
+  .frame-v .term-title { font-size: 24px !important; }
+  .frame-v #u2-ticks .stage-tick { padding: 8px 10px !important; }
+  .frame-v #u2-ticks .st-k { font-size: 27px !important; }
+  .frame-v #u2-ticks .st-s { font-size: 23px !important; }
+  .fact-card.vsm .fc-lbl { font-size: 27px; line-height: 1.26; }
+  .fact-card.vsm .fc-num { font-size: 42px; }
+  .fact-card.vsm { padding: 11px 18px; gap: 3px; }
+  .bake-card .bk-s { font-size: 26px; line-height: 1.32; }
+  .tl-v .TimelineItem.tl .tl-sub { font-size: 28px; line-height: 1.34; }
+  .frame-v .code-strip { font-size: 24px !important; }
+</style>
+</head>
+<body class="frame-v theme-tools" data-color-mode="dark" data-dark-theme="dark">
+<div id="root">
+
+  <!-- U1 · HOOK -->
+  <section class="scene theme-tools" id="u1" style="background:#010409">
+    <div class="media-card abs" style="left:0;top:0;width:1080px;height:600px;border-radius:0;border-left:0;border-right:0;border-top:0">
+      <img id="u1-fire" class="shot" style="object-fit:cover" alt="OpenEmber fireball render">
+      <div class="abs" style="inset:0;background:linear-gradient(180deg, rgba(1,4,9,0.88) 0%, rgba(1,4,9,0.16) 30%, rgba(1,4,9,0) 56%, rgba(1,4,9,0.97) 100%)"></div>
+      <div class="badge-overlay" style="right:22px;bottom:18px;font-size:23px"><span class="rec-dot"></span>real OpenEmber frames · 800×450</div>
+    </div>
+    <div class="abs" style="left:48px;top:46px;right:48px;display:flex;justify-content:space-between;align-items:center;z-index:8">
+      <div class="brandword" style="font-size:34px"><span class="brand-mark" style="width:42px;height:42px;font-size:21px;letter-spacing:0">3D</span>opencodepers</div>
+      <div class="chip-row"><span class="Label lg ember">Gouge v1.10.0</span><span class="Label lg ember">OpenEmber v0.28.0</span></div>
+    </div>
+    <div class="abs" style="left:48px;top:544px;width:984px;z-index:8">
+      <div class="kicker"><span class="dot"></span>3D tools · real renders</div>
+      <h1 class="display" style="margin-top:10px;font-size:134px;line-height:0.9">Sculpt.<br>Burn. <em>Render.</em></h1>
+      <p class="lede" style="margin-top:20px;font-size:38px;max-width:984px">Gouge sculpts a <strong>574,696-triangle</strong> head. OpenEmber simulates a <strong>64³ fireball</strong>. Real tools, real renders.</p>
+    </div>
+    <div class="hero-panel abs" style="left:48px;top:1188px;width:440px;height:440px">
+      <img src="/captures/tools/gouge/stages/stage_4.png" class="shot-cover" alt="Gouge sculpt render">
+      <div class="badge-overlay" style="left:14px;bottom:14px;font-size:21px"><span class="rec-dot"></span>Gouge · real render</div>
+    </div>
+    <div class="abs" style="left:528px;top:1184px;width:504px">
+      <div class="kicker"><span class="dot"></span>Gouge v1.10.0 · sculpt</div>
+      <h3 class="display sm" style="margin-top:12px;font-size:52px">A base head → <em>574,696 triangles.</em></h3>
+      <p class="body-copy" style="margin-top:14px;font-size:33px">11 real stroke groups, 5 stage renders, a 48-frame turntable, 512×512 normal + AO bakes.</p>
+      <div class="chip-row" style="margin-top:16px"><span class="Label lg soft">224 voxels/unit</span><span class="Label lg soft">287,350 vertices</span></div>
+    </div>
+    <div class="abs" style="left:48px;right:48px;bottom:42px;z-index:8">
+      <div class="capture-note" style="font-size:25px"><span class="rec-dot"></span>REAL RENDERS · Gouge 1.10.0 Linux binary · OpenEmber CLI 0.28.0</div>
+      <div class="footer-url" style="margin-top:8px;font-size:26px">github.com/opencodepers · MIT</div>
+    </div>
+  </section>
+
+  <!-- U2 · GOUGE STAGES -->
+  <section class="scene theme-tools dotgrid" id="u2">
+    <div class="abs" style="left:44px;top:52px;right:44px">
+      <div class="kicker"><span class="dot"></span>Gouge v1.10.0 · real sculpt stages</div>
+      <h2 class="display md" style="margin-top:12px;font-size:84px">Base head →<br><em>574,696 triangles.</em></h2>
+    </div>
+    <div class="hero-panel abs" style="left:40px;top:322px;width:1000px;height:1000px">
+      <img class="stage-img" id="u2-s0" alt="Gouge base head">
+      <img class="stage-img" id="u2-s1" alt="Gouge stage 3 strokes">
+      <img class="stage-img" id="u2-s2" alt="Gouge stage 6 strokes">
+      <img class="stage-img" id="u2-s3" alt="Gouge stage 9 strokes">
+      <img class="stage-img" id="u2-s4" alt="Gouge stage 11 strokes">
+      <div class="badge-overlay" style="left:16px;bottom:16px;font-size:24px" id="u2-badge">stage 1 / 5</div>
+    </div>
+    <div class="flex gap-2 abs" style="left:40px;top:1342px;width:1000px" id="u2-ticks">
+      <div class="stage-tick grow" data-i="0" style="padding:10px 12px"><div class="st-k" style="font-size:24px">0/11</div><div class="st-s" style="font-size:19px">571,224 tris</div></div>
+      <div class="stage-tick grow" data-i="1" style="padding:10px 12px"><div class="st-k" style="font-size:24px">3/11</div><div class="st-s" style="font-size:19px">571,264 tris</div></div>
+      <div class="stage-tick grow" data-i="2" style="padding:10px 12px"><div class="st-k" style="font-size:24px">6/11</div><div class="st-s" style="font-size:19px">574,700 tris</div></div>
+      <div class="stage-tick grow" data-i="3" style="padding:10px 12px"><div class="st-k" style="font-size:24px">9/11</div><div class="st-s" style="font-size:19px">574,700 tris</div></div>
+      <div class="stage-tick grow" data-i="4" style="padding:10px 12px"><div class="st-k" style="font-size:24px">11/11</div><div class="st-s" style="font-size:19px">574,696 tris</div></div>
+    </div>
+    <div class="flex gap-3 abs" style="left:40px;top:1436px;width:1000px">
+      <div class="fact-card vsm grow" style="width:322px"><div class="fc-num">224</div><div class="fc-lbl">voxels per unit</div></div>
+      <div class="fact-card vsm grow" style="width:322px"><div class="fc-num">287,350</div><div class="fc-lbl">vertices at 11/11</div></div>
+      <div class="fact-card vsm grow brand" style="width:322px"><div class="fc-num">7,180</div><div class="fc-lbl">active sparse blocks</div></div>
+    </div>
+    <div class="abs" style="left:44px;top:1592px;width:992px">
+      <p class="body-copy" style="font-size:31px">Real <span class="mono">gouge new</span>, <span class="mono">gouge brush</span> and <span class="mono">gouge render</span> runs. Stroke groups come from the repo's <span class="mono">examples/strokes/stone.json</span>; each stage is an 800×800 render.</p>
+    </div>
+    <div class="capture-note abs" style="left:44px;top:1770px"><span class="rec-dot"></span>REAL RENDERS · 5 stages from gouge render 1.10.0 · 800×800 PNGs</div>
+  </section>
+
+  <!-- U3 · TURNTABLE + BAKES -->
+  <section class="scene theme-tools dotgrid" id="u3">
+    <div class="abs" style="left:44px;top:52px;right:44px">
+      <div class="kicker"><span class="dot"></span>Gouge v1.10.0 · turntable + baked maps</div>
+      <h2 class="display md" style="margin-top:12px;font-size:82px">One head. 48 frames.<br><em>Real bake maps.</em></h2>
+    </div>
+    <div class="hero-panel abs" style="left:110px;top:304px;width:860px;height:860px">
+      <img id="u3-tt" class="stage-img" style="object-fit:fill" alt="Gouge turntable">
+      <div class="badge-overlay" style="left:16px;bottom:16px;font-size:24px"><span class="rec-dot"></span>gouge turntable · 48 frames</div>
+    </div>
+    <div class="flex gap-3 abs" style="left:40px;top:1184px;width:1000px">
+      <div class="fact-card vsm grow" style="width:322px"><div class="fc-num">574,696</div><div class="fc-lbl">triangles</div></div>
+      <div class="fact-card vsm grow" style="width:322px"><div class="fc-num">287,350</div><div class="fc-lbl">vertices</div></div>
+      <div class="fact-card vsm grow brand" style="width:322px"><div class="fc-num">7,180</div><div class="fc-lbl">active blocks</div></div>
+    </div>
+    <div class="flex gap-3 abs" style="left:40px;top:1318px;width:1000px">
+      <div class="bake-card">
+        <img src="/captures/tools/gouge/bake/normal.png" alt="Gouge baked normal map">
+        <div><div class="bk-t">Normal map</div><div class="bk-s">512×512 PNG baked from the active level of the sculpt.</div></div>
+      </div>
+      <div class="bake-card">
+        <img src="/captures/tools/gouge/bake/ao.png" alt="Gouge baked ambient occlusion map">
+        <div><div class="bk-t">Ambient occlusion</div><div class="bk-s">512×512 PNG from the same <span class="mono">gouge bake</span> run.</div></div>
+      </div>
+    </div>
+    <div class="code-strip abs" style="left:40px;top:1538px;width:1000px;font-size:20px;line-height:1.48;padding:11px 16px"><b>gouge turntable</b> stage_4.gouge --out turntable --frames 48 --res 800 --material clay --supersample 2 --fps 15</div>
+    <div class="abs" style="left:44px;top:1650px;width:992px">
+      <p class="small-copy" style="font-size:27px">Sparse voxel field: resolution 224, voxel size 0.446 mm, 1 subtool. The turntable and both bake maps came from the same real sculpt.</p>
+    </div>
+    <div class="capture-note abs" style="left:44px;top:1770px"><span class="rec-dot"></span>REAL RENDERS · 48 turntable frames + normal/AO bakes · Gouge 1.10.0</div>
+  </section>
+
+  <!-- U4 · OPENEMBER -->
+  <section class="scene theme-tools dotgrid" id="u4">
+    <div class="abs" style="left:44px;top:52px;right:44px">
+      <div class="kicker"><span class="dot"></span>OpenEmber v0.28.0 · real 64³ fireball</div>
+      <h2 class="display md" style="margin-top:10px;font-size:82px">A fireball on<br><em>a 64³ grid.</em></h2>
+    </div>
+    <div class="media-card abs" style="left:28px;top:296px;width:1024px;height:576px">
+      <img id="u4-fire" class="shot" style="object-fit:cover;transform:scale(1.1);transform-origin:50% 44%" alt="OpenEmber fireball simulation">
+      <div class="badge-overlay" style="left:16px;bottom:16px;font-size:24px" id="u4-badge">frame 18–47 / 77 · 800×450</div>
+    </div>
+    <div class="code-strip abs" style="left:40px;top:892px;width:1000px;font-size:20px;line-height:1.45;padding:10px 16px"><b>openember-cli render</b> --project fireball-64.ember --frame 18..77 --out frames_fireball --format png --resolution 800x450</div>
+    <div class="abs" style="left:40px;top:1002px;width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="fact-card vsm"><div class="fc-num">64³</div><div class="fc-lbl">simulation grid</div></div>
+      <div class="fact-card vsm"><div class="fc-num">60<span class="u">fps</span></div><div class="fc-lbl">project frame rate</div></div>
+      <div class="fact-card vsm"><div class="fc-num">12</div><div class="fc-lbl">pressure iterations</div></div>
+      <div class="fact-card vsm brand"><div class="fc-num">0.11<span class="u">s</span></div><div class="fc-lbl">fuel emitter duration</div></div>
+    </div>
+    <div class="abs" style="left:44px;top:1246px;width:992px">
+      <p class="body-copy" style="font-size:35px">The <strong>Simulation → Shape → Emitter → Render</strong> graph ran for frames 18–77. The output is <strong>60 real PNGs</strong> at 800×450.</p>
+      <p class="small-copy" style="margin-top:14px;font-size:27px">Built for this VM: the official v0.28.0 Linux binary needs GLIBC 2.43, the VM has 2.39, so <span class="mono">openember-cli</span> was built from v0.28.0 source with Rust 1.95.0 and rendered on lavapipe (CPU Vulkan 25.2.8).</p>
+      <p class="pill-note" style="margin-top:14px;font-size:26px">Playback: loops bright burn frames 18–47 at 30 fps = 0.5×, ping-pong.</p>
+    </div>
+    <div class="capture-note abs" style="left:44px;top:1770px"><span class="rec-dot"></span>REAL RENDER · openember-cli 0.28.0 from source · lavapipe Vulkan · 60 PNG frames</div>
+  </section>
+
+  <!-- U5 · FRAMES + GRAPH -->
+  <section class="scene theme-tools dotgrid" id="u5">
+    <div class="abs" style="left:44px;top:52px;right:44px">
+      <div class="kicker"><span class="dot"></span>OpenEmber v0.28.0 · the 60-frame run</div>
+      <h2 class="display md" style="margin-top:10px;font-size:76px">60 rendered frames.<br><em>Four real nodes.</em></h2>
+    </div>
+    <div class="abs" style="left:36px;top:298px;width:1008px">
+      <div style="display:grid;grid-template-columns:496px 496px;gap:12px">
+        <div class="tile" data-tile="0"><img src="/captures/tools/openember/frames_fireball/fireball_0020.png" alt="Frame 20"><span class="Label lg tile-lbl">frame 20</span></div>
+        <div class="tile" data-tile="1"><img src="/captures/tools/openember/frames_fireball/fireball_0035.png" alt="Frame 35"><span class="Label lg tile-lbl">frame 35</span></div>
+        <div class="tile" data-tile="2"><img src="/captures/tools/openember/frames_fireball/fireball_0050.png" alt="Frame 50"><span class="Label lg tile-lbl">frame 50</span></div>
+        <div class="tile" data-tile="3"><img src="/captures/tools/openember/frames_fireball/fireball_0065.png" alt="Frame 65"><span class="Label lg tile-lbl">frame 65</span></div>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:16px">
+        <div class="grow" style="height:8px;border-radius:4px;background:var(--color-canvas-subtle);border:1px solid var(--color-border-default);overflow:hidden"><div id="u5-bar" style="height:8px;background:var(--velith-orange);width:0%"></div></div>
+        <div class="mono" id="u5-frame" style="font-size:25px;color:var(--color-fg-muted);white-space:nowrap">frame 18 / 77</div>
+      </div>
+      <p class="small-copy" style="margin-top:10px;font-size:26px">Four real frames from the run (20, 35, 50, 65 of 18–77), shown at 800×450.</p>
+    </div>
+    <div class="abs" style="left:40px;top:1008px;width:1000px">
+      <div class="kicker plain">node graph · read from fireball-64.ember</div>
+      <h3 class="display sm" style="margin-top:6px;font-size:42px">Four nodes, one simulation.</h3>
+      <div class="Timeline tl-v" style="margin-top:12px">
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="flame"></div><div class="TimelineItem-body">Simulation<div class="tl-sub">64³ grid · 60 fps · 12 pressure iters · vorticity 3</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="paintbrush"></div><div class="TimelineItem-body">Shape<div class="tl-sub">sphere radius 0.34 · noise 0.119 · frequency 9 · seed 7</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="zap"></div><div class="TimelineItem-body">Emitter 1<div class="tl-sub">fuel 2.4 · temp 3.2 · duration 0.11 s · velocity 0.45 up</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ok" data-icon="video"></div><div class="TimelineItem-body">Render<div class="tl-sub">beauty · blackbody ramp · ACES · exposure 1.65 · bloom 0.3</div></div></div>
+      </div>
+      <p class="small-copy" style="margin-top:12px;font-size:26px">Values read directly from <span class="mono">fireball-64.ember</span>, saved by OpenEmber 0.28.0.</p>
+    </div>
+    <div class="capture-note abs" style="left:44px;top:1770px"><span class="rec-dot"></span>REAL RENDER · 60 PNGs from openember-cli 0.28.0 · frames 18–77 · 800×450</div>
+  </section>
+
+  <!-- U6 · END CARD -->
+  <section class="scene theme-tools dotgrid" id="u6">
+    <div class="abs" style="left:44px;top:48px;right:44px;display:flex;justify-content:space-between;align-items:center">
+      <div class="brandword" style="font-size:34px"><span class="brand-mark" style="width:42px;height:42px;font-size:21px;letter-spacing:0">3D</span>opencodepers</div>
+      <div class="kicker"><span class="dot"></span>two tools · 23 Dec 2026 · MIT</div>
+    </div>
+    <div class="abs" style="left:44px;top:110px;right:44px">
+      <h2 class="display" style="font-size:88px;line-height:0.95">Two tools.<br><em>Real pixels.</em></h2>
+    </div>
+    <div class="Box panel end-box abs" style="left:40px;top:296px;width:1000px">
+      <div class="Box-header">
+        <span data-icon="paintbrush" style="color:var(--brand-text)"></span>
+        <div style="font-size:34px;font-weight:720;letter-spacing:-0.02em">Gouge <span class="mono" style="font-size:27px;color:var(--color-fg-muted)">v1.10.0</span></div>
+        <span class="Label lg ember term-tag">official binary</span>
+      </div>
+      <div class="Box-body">
+        <div class="lbl-row"><span data-icon="paintbrush"></span><div class="tx"><b>Sculpt:</b> 224 voxels/unit → 11 real stroke groups → <b>574,696 triangles</b>, 287,350 vertices, 7,180 active blocks.</div></div>
+        <div class="lbl-row"><span data-icon="video"></span><div class="tx"><b>Rendered:</b> 5 stage PNGs, 48-frame turntable, 512×512 normal + AO bakes.</div></div>
+        <div class="lbl-row"><span data-icon="repo"></span><div class="tx"><span class="mono">github.com/opencodepers/gouge</span><br><span class="mono">github.com/opencodepers/gouge/releases/tag/v1.10.0</span></div></div>
+      </div>
+    </div>
+    <div class="Box panel end-box abs" style="left:40px;top:730px;width:1000px">
+      <div class="Box-header">
+        <span data-icon="flame" style="color:var(--brand-text)"></span>
+        <div style="font-size:34px;font-weight:720;letter-spacing:-0.02em">OpenEmber <span class="mono" style="font-size:27px;color:var(--color-fg-muted)">v0.28.0</span></div>
+        <span class="Label lg ember term-tag">built from source</span>
+      </div>
+      <div class="Box-body">
+        <div class="lbl-row"><span data-icon="flame"></span><div class="tx"><b>Simulated:</b> <span class="mono">fireball-64.ember</span> on a 64³ grid, 60 fps, 12 pressure iterations.</div></div>
+        <div class="lbl-row"><span data-icon="video"></span><div class="tx"><b>Rendered:</b> 60 real PNG frames at 800×450 (frames 18–77).</div></div>
+        <div class="lbl-row"><span data-icon="cpu"></span><div class="tx"><b>This VM:</b> CLI built from v0.28.0 source, Rust 1.95.0; lavapipe CPU Vulkan 25.2.8 (official binary needs GLIBC 2.43).</div></div>
+        <div class="lbl-row"><span data-icon="repo"></span><div class="tx"><span class="mono">github.com/opencodepers/openember</span><br><span class="mono">github.com/opencodepers/openember/releases/tag/v0.28.0</span></div></div>
+      </div>
+    </div>
+    <div class="abs" style="left:44px;top:1264px;width:992px">
+      <p class="small-copy" style="font-size:28px"><strong>No stock footage, no AI images.</strong> Every frame is a render from the named tool and version. Gouge is 800×800; OpenEmber is 800×450, burn frames 18–47 looped at 0.5×. Music is generated in-studio from sine/triangle waves.</p>
+    </div>
+    <div class="abs" style="left:40px;top:1452px;width:1000px;display:flex;gap:20px">
+      <div class="hero-panel" style="width:490px;height:280px"><img src="/captures/tools/gouge/stages/stage_4.png" class="shot-cover" alt="Gouge sculpt"><div class="badge-overlay" style="left:12px;bottom:12px;font-size:20px"><span class="rec-dot"></span>Gouge · 574,696 triangles</div></div>
+      <div class="hero-panel" style="width:490px;height:280px"><img src="/captures/tools/openember/frames_fireball/fireball_0035.png" class="shot-cover" alt="OpenEmber frame 35"><div class="badge-overlay" style="left:12px;bottom:12px;font-size:20px"><span class="rec-dot"></span>OpenEmber · frame 35</div></div>
+    </div>
+    <div class="capture-note abs" style="left:44px;top:1770px"><span class="rec-dot"></span>REAL RENDERS ONLY · Gouge 1.10.0 + OpenEmber 0.28.0</div>
+  </section>
+
+</div>
+
+<script src="/scenes/studio.js"></script>
+<script>
+const D = 53.5;
+const SCENES = [["u1", 0, 4.5], ["u2", 4.5, 17.0], ["u3", 17.0, 25.5], ["u4", 25.5, 38.5], ["u5", 38.5, 46.5], ["u6", 46.5, 53.5]];
+const $ = (id) => document.getElementById(id);
+let sum, tt, fire;
+const fmt = (n) => Number(n).toLocaleString("en-US");
+window.DURATION = D;
+
+function waitImg(img) {
+  if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  return new Promise((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("img failed: " + img.src)); });
+}
+
+async function boot() {
+  await STUDIO.boot(["globe", "pulse", "stack", "play", "shield-check", "checklist", "check-circle-fill", "repo", "tag", "paintbrush", "flame", "zap", "video", "cpu", "file-directory"]);
+  sum = await STUDIO.loadJSON("/captures/tools/summary.json");
+  tt = await STUDIO.loadClip("gouge-turntable");
+  fire = await STUDIO.loadClip("openember-fireball");
+  sum.gougeStages.stages.forEach((s, i) => { $("u2-s" + i).src = "/" + s.png; });
+  $("u2-ticks").querySelectorAll(".stage-tick").forEach((el, i) => {
+    const s = sum.gougeStages.stages[i];
+    el.querySelector(".st-k").textContent = `${s.strokeCount}/${s.totalStrokes}`;
+    el.querySelector(".st-s").textContent = `${fmt(s.triangles)} tris`;
+  });
+  await Promise.all([...document.images].filter((im) => im.getAttribute("src")).map(waitImg));
+  await Promise.all([0, 1, 2, 3, 4].map((i) => waitImg($("u2-s" + i))));
+  window.SCENE_READY = true;
+}
+
+function pingpong(f, n) {
+  const m = ((f % (2 * n - 2)) + (2 * n - 2)) % (2 * n - 2);
+  return m < n ? m : (2 * n - 2) - m;
+}
+
+window.renderAt = async function (t) {
+  for (const [id, a, b] of SCENES) STUDIO.showScene(id, t, a, b, 0.4, 0.3);
+
+  // U1 hook: ping-pong burn frames 18..47
+  if (t < 4.6) {
+    const f = Math.floor(t * 30);
+    await STUDIO.setFrame($("u1-fire"), "openember-fireball", pingpong(f, 30));
+  }
+
+  // U2 gouge stages (2.0 s per stage, 0.4 s crossfade)
+  if (t >= 4.2 && t < 17.2) {
+    const local = t - 4.5;
+    const k = Math.max(0, Math.min(4, Math.floor(local / 2.0)));
+    const p = local - k * 2.0;
+    const mix = k === 0 ? 1 : Math.min(1, p / 0.4);
+    for (let i = 0; i < 5; i++) {
+      const el = $("u2-s" + i);
+      let op = 0;
+      if (i === k) op = mix;
+      else if (i === k - 1) op = 1 - mix;
+      el.style.opacity = String(op);
+      const zoom = 1.015 + 0.045 * S.clamp((local - k * 2.0) / 2.0);
+      el.style.transform = `scale(${i === k || i === k - 1 ? zoom : 1.015})`;
+    }
+    const s = sum.gougeStages.stages[k];
+    STUDIO.setText($("u2-badge"), `stage ${k + 1} / 5 · ${s.strokeCount}/${s.totalStrokes} stroke groups · ${fmt(s.triangles)} triangles`);
+    $("u2-ticks").querySelectorAll(".stage-tick").forEach((el, i) => el.classList.toggle("active", i === k));
+  }
+
+  // U3 turntable
+  if (t >= 16.7 && t < 25.8) {
+    const local = t - 17.0;
+    const f = Math.floor(local * 30) % tt.frameCount;
+    await STUDIO.setFrame($("u3-tt"), "gouge-turntable", f);
+  }
+
+  // U4 openember main
+  if (t >= 25.2 && t < 38.8) {
+    const local = t - 25.5;
+    const f = Math.floor(local * 30);
+    const idx = pingpong(f, 30);
+    await STUDIO.setFrame($("u4-fire"), "openember-fireball", idx);
+    STUDIO.setText($("u4-badge"), `frame ${18 + idx} / 77 · 800×450 · 60 PNGs rendered`);
+  }
+
+  // U5 contact sheet sweep
+  if (t >= 38.2 && t < 46.8) {
+    const local = t - 38.5;
+    const prog = S.clamp(local / 7.2);
+    const fr = 18 + Math.floor(prog * 59);
+    STUDIO.setText($("u5-frame"), `frame ${fr} / 77`);
+    $("u5-bar").style.width = (prog * 100).toFixed(1) + "%";
+    const marks = [20, 35, 50, 65];
+    let active = 0, best = 999;
+    marks.forEach((m, i) => { const d = Math.abs(fr - m); if (d < best) { best = d; active = i; } });
+    document.querySelectorAll(".tile").forEach((el, i) => el.classList.toggle("active", i === active && best <= 9));
+  }
+};
+
+boot().catch((e) => { window.SCENE_ERROR = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Velith v0.66.0 — thumbnail</title>
+<link rel="stylesheet" href="/assets/vendor/primer-primitives-dark.css">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/vendor/primer.css">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/scenes.css">
+<style>
+  .thumb-browser { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-border-default); background: #010409; box-shadow: var(--color-shadow-large); }
+  .thumb-bar { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--color-canvas-subtle); border-bottom: 1px solid var(--color-border-default); }
+  .thumb-bar .browser-dots i { width: 10px; height: 10px; }
+  .thumb-bar .url { flex: 1; height: 24px; display: flex; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid var(--color-border-default); border-radius: 6px; background: var(--color-canvas-default); font-family: var(--font-mono); font-size: 13px; color: var(--color-fg-muted); white-space: nowrap; overflow: hidden; }
+  .thumb-browser img.shot { width: 524px; height: 259px; object-fit: cover; display: block; }
+  .thumb-badge { position: absolute; left: 10px; bottom: 10px; z-index: 4; }
+</style>
+</head>
+<body class="thumb theme-velith" data-color-mode="dark" data-dark-theme="dark">
+<div id="root" class="dotgrid">
+  <!-- left column -->
+  <div class="abs" style="left:48px;top:38px;width:620px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div class="brandword" style="font-size:30px"><span class="brand-mark" style="width:40px;height:40px;font-size:22px">v.</span>velith</div>
+      <div class="chip-row"><span class="Label lg ember">v0.66.0</span><span class="Label lg">MIT</span></div>
+    </div>
+    <h1 class="display" style="margin-top:34px;font-size:126px;line-height:0.9">Draw it.<br><em>Prove it.</em></h1>
+    <div class="kicker" style="margin-top:24px;font-size:19px"><span class="dot"></span>live flow · playground · proof checker</div>
+    <div class="col gap-2" style="margin-top:20px;width:620px">
+      <div class="chip-row"><span class="Label lg accent">flow.html · 156 particles</span><span class="Label lg accent">orbit.html · new in v0.66</span></div>
+      <div class="chip-row"><span class="Label lg soft">playground.html · Wasm</span><span class="Label lg soft">velith prove · 18 theorems / 180 steps</span></div>
+    </div>
+  </div>
+  <!-- right column: real captures -->
+  <div class="thumb-browser abs" style="left:704px;top:40px;width:526px">
+    <div class="thumb-bar">
+      <div class="browser-dots"><i></i><i></i><i></i></div>
+      <div class="url"><span data-icon="globe"></span>opencodepers.github.io/velith/flow.html</div>
+      <span class="Label ember" style="font-size:15px;line-height:22px;padding:0 8px">LIVE</span>
+    </div>
+    <div style="position:relative;overflow:hidden;height:259px"><img class="shot" style="transform:scale(1.9);transform-origin:47% 78%" src="/clips/velith-flow-desktop/frames/f_00060.jpg" alt="Velith flow field live">
+      <div class="badge-overlay thumb-badge" style="font-size:15px;padding:5px 10px"><span class="rec-dot" style="width:7px;height:7px"></span>real capture · live pointer</div>
+    </div>
+  </div>
+  <div class="thumb-browser abs" style="left:704px;top:370px;width:526px">
+    <div class="thumb-bar">
+      <div class="browser-dots"><i></i><i></i><i></i></div>
+      <div class="url"><span data-icon="globe"></span>opencodepers.github.io/velith/orbit.html</div>
+      <span class="Label ember" style="font-size:15px;line-height:22px;padding:0 8px">LIVE</span>
+    </div>
+    <div style="position:relative"><img class="shot" src="/clips/velith-orbit/frames/f_00075.jpg" alt="Velith orbit wireframe live">
+      <div class="badge-overlay thumb-badge" style="font-size:15px;padding:5px 10px"><span class="rec-dot" style="width:7px;height:7px"></span>orbit wireframe · v0.66</div>
+    </div>
+  </div>
+  <div class="abs" style="left:704px;top:674px;width:526px;display:flex;justify-content:space-between;align-items:center">
+    <div class="capture-note" style="font-size:16px"><span class="rec-dot"></span>REAL CAPTURES · v0.66.0</div>
+    <div class="footer-url" style="font-size:16px">opencodepers/velith</div>
+  </div>
+  <div class="abs" style="left:48px;bottom:30px;width:620px">
+    <p class="small-copy" style="font-size:19px">Real runs of the live site and the <span class="mono">velith 0.66.0</span> release tarball: 18 theorems, 180 steps, 227 + 21 claims.</p>
+  </div>
+</div>
+<script src="/scenes/studio.js"></script>
+<script>
+(async () => {
+  await STUDIO.boot(["globe"]);
+  await Promise.all([...document.images].map((im) => im.complete && im.naturalWidth ? (im.decode ? im.decode().catch(() => {}) : Promise.resolve()) : new Promise((res, rej) => { im.onload = res; im.onerror = () => rej(new Error("img " + im.src)); })));
+  window.SCENE_READY = true;
+  window.renderAt = () => {};
+})().catch((e) => { window.SCENE_ERROR = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>

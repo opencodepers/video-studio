@@ -1,0 +1,378 @@
+{
+  "checkedAt": "2026-12-23T20:14:44.204Z",
+  "videos": [
+    {
+      "key": "velith-h",
+      "file": "video-1-velith/velith-v0.66.0-horizontal-1080p.mp4",
+      "bytes": 10060398,
+      "size": "9.6 MiB",
+      "duration": 76.5,
+      "width": 1920,
+      "height": 1080,
+      "nbFrames": 2295,
+      "fps": "30/1",
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000",
+        "meanVolumeDb": -21.9,
+        "maxVolumeDb": -7.6
+      },
+      "blackIntervals": [],
+      "silenceIntervals": [],
+      "frames": [
+        {
+          "t": 0.35,
+          "path": "/tmp/velith-studio-check/velith-h_0_35.jpg",
+          "std": 16.67,
+          "mean": 12.2
+        },
+        {
+          "t": 1,
+          "path": "/tmp/velith-studio-check/velith-h_1.jpg",
+          "std": 17.39,
+          "mean": 13.1
+        },
+        {
+          "t": 8,
+          "path": "/tmp/velith-studio-check/velith-h_8.jpg",
+          "std": 12.06,
+          "mean": 15.7
+        },
+        {
+          "t": 16,
+          "path": "/tmp/velith-studio-check/velith-h_16.jpg",
+          "std": 14.79,
+          "mean": 17.3
+        },
+        {
+          "t": 23,
+          "path": "/tmp/velith-studio-check/velith-h_23.jpg",
+          "std": 16.33,
+          "mean": 19.6
+        },
+        {
+          "t": 33,
+          "path": "/tmp/velith-studio-check/velith-h_33.jpg",
+          "std": 16.7,
+          "mean": 20
+        },
+        {
+          "t": 48,
+          "path": "/tmp/velith-studio-check/velith-h_48.jpg",
+          "std": 15.03,
+          "mean": 21
+        },
+        {
+          "t": 64,
+          "path": "/tmp/velith-studio-check/velith-h_64.jpg",
+          "std": 14.26,
+          "mean": 15.7
+        },
+        {
+          "t": 73,
+          "path": "/tmp/velith-studio-check/velith-h_73.jpg",
+          "std": 14.48,
+          "mean": 22.7
+        }
+      ]
+    },
+    {
+      "key": "velith-v",
+      "file": "video-1-velith/velith-v0.66.0-vertical-1080x1920.mp4",
+      "bytes": 10971724,
+      "size": "10.5 MiB",
+      "duration": 79,
+      "width": 1080,
+      "height": 1920,
+      "nbFrames": 2370,
+      "fps": "30/1",
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000",
+        "meanVolumeDb": -21.9,
+        "maxVolumeDb": -7.6
+      },
+      "blackIntervals": [],
+      "silenceIntervals": [],
+      "frames": [
+        {
+          "t": 0.35,
+          "path": "/tmp/velith-studio-check/velith-v_0_35.jpg",
+          "std": 19.06,
+          "mean": 13.8
+        },
+        {
+          "t": 1,
+          "path": "/tmp/velith-studio-check/velith-v_1.jpg",
+          "std": 19.28,
+          "mean": 14.3
+        },
+        {
+          "t": 8,
+          "path": "/tmp/velith-studio-check/velith-v_8.jpg",
+          "std": 15.64,
+          "mean": 19.2
+        },
+        {
+          "t": 16,
+          "path": "/tmp/velith-studio-check/velith-v_16.jpg",
+          "std": 16.93,
+          "mean": 19.1
+        },
+        {
+          "t": 23,
+          "path": "/tmp/velith-studio-check/velith-v_23.jpg",
+          "std": 14.38,
+          "mean": 17.3
+        },
+        {
+          "t": 33,
+          "path": "/tmp/velith-studio-check/velith-v_33.jpg",
+          "std": 16.54,
+          "mean": 20
+        },
+        {
+          "t": 48,
+          "path": "/tmp/velith-studio-check/velith-v_48.jpg",
+          "std": 15.59,
+          "mean": 24.1
+        },
+        {
+          "t": 65,
+          "path": "/tmp/velith-studio-check/velith-v_65.jpg",
+          "std": 15.52,
+          "mean": 19.3
+        },
+        {
+          "t": 75,
+          "path": "/tmp/velith-studio-check/velith-v_75.jpg",
+          "std": 14.43,
+          "mean": 24.8
+        }
+      ]
+    },
+    {
+      "key": "tools-h",
+      "file": "video-2-3d-tools/gouge-openember-horizontal-1080p.mp4",
+      "bytes": 8717596,
+      "size": "8.3 MiB",
+      "duration": 52.5,
+      "width": 1920,
+      "height": 1080,
+      "nbFrames": 1575,
+      "fps": "30/1",
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000",
+        "meanVolumeDb": -20.4,
+        "maxVolumeDb": -7
+      },
+      "blackIntervals": [],
+      "silenceIntervals": [],
+      "frames": [
+        {
+          "t": 0.35,
+          "path": "/tmp/velith-studio-check/tools-h_0_35.jpg",
+          "std": 42.27,
+          "mean": 26.5
+        },
+        {
+          "t": 1,
+          "path": "/tmp/velith-studio-check/tools-h_1.jpg",
+          "std": 41.86,
+          "mean": 27.3
+        },
+        {
+          "t": 8,
+          "path": "/tmp/velith-studio-check/tools-h_8.jpg",
+          "std": 37.47,
+          "mean": 30.5
+        },
+        {
+          "t": 20,
+          "path": "/tmp/velith-studio-check/tools-h_20.jpg",
+          "std": 40.12,
+          "mean": 31.5
+        },
+        {
+          "t": 30,
+          "path": "/tmp/velith-studio-check/tools-h_30.jpg",
+          "std": 27.41,
+          "mean": 20.8
+        },
+        {
+          "t": 41,
+          "path": "/tmp/velith-studio-check/tools-h_41.jpg",
+          "std": 19.64,
+          "mean": 18.8
+        },
+        {
+          "t": 49,
+          "path": "/tmp/velith-studio-check/tools-h_49.jpg",
+          "std": 16.66,
+          "mean": 22.5
+        }
+      ]
+    },
+    {
+      "key": "tools-v",
+      "file": "video-2-3d-tools/gouge-openember-vertical-1080x1920.mp4",
+      "bytes": 9383743,
+      "size": "8.9 MiB",
+      "duration": 53.5,
+      "width": 1080,
+      "height": 1920,
+      "nbFrames": 1605,
+      "fps": "30/1",
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000",
+        "meanVolumeDb": -20.4,
+        "maxVolumeDb": -7
+      },
+      "blackIntervals": [],
+      "silenceIntervals": [],
+      "frames": [
+        {
+          "t": 0.35,
+          "path": "/tmp/velith-studio-check/tools-v_0_35.jpg",
+          "std": 32.75,
+          "mean": 20.6
+        },
+        {
+          "t": 1,
+          "path": "/tmp/velith-studio-check/tools-v_1.jpg",
+          "std": 31.17,
+          "mean": 20
+        },
+        {
+          "t": 10,
+          "path": "/tmp/velith-studio-check/tools-v_10.jpg",
+          "std": 46.32,
+          "mean": 37
+        },
+        {
+          "t": 21,
+          "path": "/tmp/velith-studio-check/tools-v_21.jpg",
+          "std": 41.68,
+          "mean": 33.4
+        },
+        {
+          "t": 31,
+          "path": "/tmp/velith-studio-check/tools-v_31.jpg",
+          "std": 24.63,
+          "mean": 19.2
+        },
+        {
+          "t": 42,
+          "path": "/tmp/velith-studio-check/tools-v_42.jpg",
+          "std": 19.23,
+          "mean": 19.3
+        },
+        {
+          "t": 50,
+          "path": "/tmp/velith-studio-check/tools-v_50.jpg",
+          "std": 24.49,
+          "mean": 25.5
+        }
+      ]
+    }
+  ],
+  "typography": [
+    {
+      "scene": "scenes/velith-horizontal.html",
+      "vertical": false,
+      "minFontPx": 17,
+      "sampledLeaves": 182,
+      "tiny": [],
+      "clipped": [],
+      "outside": []
+    },
+    {
+      "scene": "scenes/velith-vertical.html",
+      "vertical": true,
+      "minFontPx": 21,
+      "sampledLeaves": 182,
+      "tiny": [],
+      "clipped": [],
+      "outside": []
+    },
+    {
+      "scene": "scenes/tools-horizontal.html",
+      "vertical": false,
+      "minFontPx": 18,
+      "sampledLeaves": 143,
+      "tiny": [],
+      "clipped": [],
+      "outside": []
+    },
+    {
+      "scene": "scenes/tools-vertical.html",
+      "vertical": true,
+      "minFontPx": 21,
+      "sampledLeaves": 142,
+      "tiny": [],
+      "clipped": [],
+      "outside": []
+    }
+  ],
+  "evidence": {
+    "velith": {
+      "versionLine": "velith 0.66.0",
+      "releaseTag": "v0.66.0",
+      "prove": "checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms",
+      "explain": {
+        "mathClaims": 227,
+        "demoClaims": 21
+      },
+      "staleExit": 1,
+      "playground": "Compile 38 ms · Run 2 ms · 15 lines · Wasm 12279 B"
+    },
+    "tools": {
+      "gouge": "gouge 1.10.0",
+      "openember": "openember-cli 0.28.0",
+      "final": {
+        "triangles": 574696,
+        "vertices": 287350,
+        "blocks": 7180
+      },
+      "fireball": "60 frames 800x450"
+    }
+  },
+  "listings": [
+    {
+      "file": "video-1-velith/listing.horizontal.json",
+      "title": "Velith v0.66.0 — draw it, prove it: live canvas, playground + 18-theorem checker",
+      "videoFile": "velith-v0.66.0-horizontal-1080p.mp4",
+      "thumbnailFile": "thumbnail.png",
+      "tagsJoinedLength": 186
+    },
+    {
+      "file": "video-1-velith/listing.vertical.json",
+      "title": "Velith v0.66.0 — Draw it. Prove it. #shorts",
+      "videoFile": "velith-v0.66.0-vertical-1080x1920.mp4",
+      "thumbnailFile": "thumbnail.png",
+      "tagsJoinedLength": 186
+    },
+    {
+      "file": "video-2-3d-tools/listing.horizontal.json",
+      "title": "Sculpt 574,696 triangles + render a 64-cubed fireball — Gouge v1.10.0 & OpenEmber v0.28.0",
+      "videoFile": "gouge-openember-horizontal-1080p.mp4",
+      "thumbnailFile": "thumbnail.png",
+      "tagsJoinedLength": 182
+    },
+    {
+      "file": "video-2-3d-tools/listing.vertical.json",
+      "title": "Sculpt. Burn. Render. — Gouge + OpenEmber #shorts",
+      "videoFile": "gouge-openember-vertical-1080x1920.mp4",
+      "thumbnailFile": "thumbnail.png",
+      "tagsJoinedLength": 182
+    }
+  ],
+  "failures": [],
+  "notes": []
+}

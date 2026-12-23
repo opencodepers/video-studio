@@ -1,0 +1,12 @@
+# heavy local toolchain, third-party checkouts and raw capture working dirs (not part of the published studio)
+studio/node_modules/
+studio/vendor/
+studio/tools/
+studio/captures/
+studio/clips/
+studio/build/
+studio/out/*.log
+studio/out/*.wav
+studio/out/**/*.wav
+studio/out/serve*.log
+.DS_Store

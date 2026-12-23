@@ -1,0 +1,28 @@
+{
+  "name": "opencodepers-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Repeatable video studio for opencodepers: real app captures, Primer-styled scenes, MP4 output.",
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "capture:velith": "node scripts/capture-velith.mjs",
+    "capture:3d": "node scripts/capture-3d.mjs",
+    "render:velith": "node scripts/render-velith.mjs",
+    "render:3d": "node scripts/render-3d.mjs",
+    "render:thumbs": "node scripts/render-thumbs.mjs",
+    "render": "node scripts/render-all.mjs",
+    "listings": "node scripts/write-listings.mjs",
+    "videos": "node scripts/write-videos-page.mjs",
+    "fonts": "node scripts/fonts-check.mjs",
+    "check": "node scripts/check.mjs",
+    "upload": "node scripts/upload-youtube.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@primer/css": "^22.3.5",
+    "@primer/octicons": "^19.44.0",
+    "@primer/primitives": "^11.10.1",
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gouge + OpenEmber — thumbnail</title>
+<link rel="stylesheet" href="/assets/vendor/primer-primitives-dark.css">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/vendor/primer.css">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/scenes.css">
+<style>
+  #tl-stone { position: absolute; left: 0; top: 0; width: 640px; height: 720px; object-fit: cover; object-position: 50% 42%; }
+  #tl-fire { position: absolute; left: 640px; top: 0; width: 640px; height: 720px; object-fit: cover; object-position: 50% 46%; filter: brightness(1.12) saturate(1.08); }
+  .tl-grad { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(1,4,9,0.86) 0%, rgba(1,4,9,0.1) 26%, rgba(1,4,9,0) 48%, rgba(1,4,9,0.9) 78%, rgba(1,4,9,0.98) 100%); z-index: 4; }
+  .tl-div { position: absolute; left: 639px; top: 0; width: 2px; height: 720px; background: var(--color-border-default); z-index: 5; }
+</style>
+</head>
+<body class="thumb theme-tools" data-color-mode="dark" data-dark-theme="dark">
+<div id="root" style="background:#010409">
+  <img id="tl-stone" src="/captures/tools/gouge/stages/stage_4.png" alt="Gouge sculpt render">
+  <img id="tl-fire" src="/captures/tools/openember/frames_fireball/fireball_0035.png" alt="OpenEmber fireball render">
+  <div class="tl-grad"></div>
+  <div class="tl-div"></div>
+  <div class="abs" style="left:44px;top:36px;right:44px;display:flex;justify-content:space-between;align-items:center;z-index:8">
+    <div class="kicker"><span class="dot"></span>opencodepers · 3D tools · real renders</div>
+    <div class="chip-row"><span class="Label lg ember">Gouge v1.10.0</span><span class="Label lg ember">OpenEmber v0.28.0</span></div>
+  </div>
+  <div class="abs" style="left:44px;top:104px;z-index:8"><span class="badge-overlay" style="font-size:19px;padding:7px 13px;position:static"><span class="rec-dot"></span>Gouge · 574,696 triangles</span></div>
+  <div class="abs" style="right:44px;top:104px;z-index:8"><span class="badge-overlay" style="font-size:19px;padding:7px 13px;position:static"><span class="rec-dot"></span>OpenEmber · 64³ fireball</span></div>
+  <div class="abs" style="left:44px;right:44px;bottom:68px;z-index:8">
+    <h1 class="display" style="font-size:142px;line-height:0.9">Sculpt. Burn. <em>Render.</em></h1>
+    <p class="lede" style="margin-top:16px;font-size:26px;color:#d0d7de">Real renders from Gouge 1.10.0 and OpenEmber 0.28.0 · no stock footage, no AI images</p>
+  </div>
+</div>
+<script src="/scenes/studio.js"></script>
+<script>
+(async () => {
+  await STUDIO.boot([]);
+  await Promise.all([...document.images].map((im) => im.complete && im.naturalWidth ? (im.decode ? im.decode().catch(() => {}) : Promise.resolve()) : new Promise((res, rej) => { im.onload = res; im.onerror = () => rej(new Error("img " + im.src)); })));
+  window.SCENE_READY = true;
+  window.renderAt = () => {};
+})().catch((e) => { window.SCENE_ERROR = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>

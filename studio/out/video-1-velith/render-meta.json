@@ -1,0 +1,24 @@
+{
+  "video": "Velith v0.66.0",
+  "renderedAt": "2026-12-23T20:14:43.827Z",
+  "date": "2026-12-23",
+  "fps": 30,
+  "clips": [
+    {
+      "file": "velith-v0.66.0-horizontal-1080p.mp4",
+      "audio": "velith-v0.66.0-horizontal-1080p.wav",
+      "frames": 2295,
+      "duration": 76.5,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "velith-v0.66.0-vertical-1080x1920.mp4",
+      "audio": "velith-v0.66.0-vertical-1080x1920.wav",
+      "frames": 2370,
+      "duration": 79,
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-23T20:14:44.113Z",
+  "uploadStatus": "not uploaded: channel Google account locked",
+  "videos": [
+    {
+      "id": "video-1",
+      "name": "Velith v0.66.0",
+      "dir": "out/video-1-velith",
+      "blurb": "Real footage of the Velith v0.66.0 live site (flow.html, orbit.html, 390 px mobile, playground.html) and a real terminal running velith prove and velith explain --check from the v0.66.0 release tarball.",
+      "versions": "Filmed: Velith v0.66.0 (release 23 Dec 2026) · proof: 18 theorems, 180 steps · explain: 227 + 21 claims",
+      "thumbnail": "out/video-1-velith/thumbnail.png",
+      "cuts": [
+        {
+          "label": "Horizontal · 1920×1080 · 30 fps",
+          "file": "out/video-1-velith/velith-v0.66.0-horizontal-1080p.mp4",
+          "bytes": 10060398,
+          "size": "9.6 MiB",
+          "durationSeconds": 76.5,
+          "width": 1920,
+          "height": 1080,
+          "fps": "30/1",
+          "videoCodec": "h264",
+          "audio": {
+            "codec": "aac",
+            "channels": 2,
+            "sampleRate": "48000"
+          },
+          "listingMd": "out/video-1-velith/listing.horizontal.md",
+          "listingJson": "out/video-1-velith/listing.horizontal.json"
+        },
+        {
+          "label": "Vertical · 1080×1920 · 30 fps",
+          "file": "out/video-1-velith/velith-v0.66.0-vertical-1080x1920.mp4",
+          "bytes": 10971724,
+          "size": "10.5 MiB",
+          "durationSeconds": 79,
+          "width": 1080,
+          "height": 1920,
+          "fps": "30/1",
+          "videoCodec": "h264",
+          "audio": {
+            "codec": "aac",
+            "channels": 2,
+            "sampleRate": "48000"
+          },
+          "listingMd": "out/video-1-velith/listing.vertical.md",
+          "listingJson": "out/video-1-velith/listing.vertical.json"
+        }
+      ]
+    },
+    {
+      "id": "video-2",
+      "name": "Gouge + OpenEmber",
+      "dir": "out/video-2-3d-tools",
+      "blurb": "Real renders from Gouge v1.10.0 (5 sculpt stage renders, 574,696 triangles, 48-frame turntable, normal + AO bakes) and OpenEmber v0.28.0 (a 64³ fireball simulated and rendered to 60 PNG frames).",
+      "versions": "Filmed: Gouge v1.10.0 (official binary) + OpenEmber v0.28.0 (built from source, lavapipe Vulkan) · 23 Dec 2026",
+      "thumbnail": "out/video-2-3d-tools/thumbnail.png",
+      "cuts": [
+        {
+          "label": "Horizontal · 1920×1080 · 30 fps",
+          "file": "out/video-2-3d-tools/gouge-openember-horizontal-1080p.mp4",
+          "bytes": 8717596,
+          "size": "8.3 MiB",
+          "durationSeconds": 52.5,
+          "width": 1920,
+          "height": 1080,
+          "fps": "30/1",
+          "videoCodec": "h264",
+          "audio": {
+            "codec": "aac",
+            "channels": 2,
+            "sampleRate": "48000"
+          },
+          "listingMd": "out/video-2-3d-tools/listing.horizontal.md",
+          "listingJson": "out/video-2-3d-tools/listing.horizontal.json"
+        },
+        {
+          "label": "Vertical · 1080×1920 · 30 fps",
+          "file": "out/video-2-3d-tools/gouge-openember-vertical-1080x1920.mp4",
+          "bytes": 9383743,
+          "size": "8.9 MiB",
+          "durationSeconds": 53.5,
+          "width": 1080,
+          "height": 1920,
+          "fps": "30/1",
+          "videoCodec": "h264",
+          "audio": {
+            "codec": "aac",
+            "channels": 2,
+            "sampleRate": "48000"
+          },
+          "listingMd": "out/video-2-3d-tools/listing.vertical.md",
+          "listingJson": "out/video-2-3d-tools/listing.vertical.json"
+        }
+      ]
+    }
+  ]
+}

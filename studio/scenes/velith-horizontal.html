@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Velith v0.66.0 — horizontal cut</title>
+<link rel="stylesheet" href="/assets/vendor/primer-primitives-dark.css">
+<link rel="stylesheet" href="/assets/vendor/primer.css">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/scenes.css">
+<style>
+  #s1-flow { position: absolute; left: -1330px; top: -2012px; width: 5568px; height: 3132px; max-width: none; filter: brightness(1.55) contrast(1.08) saturate(1.2); }
+  #s2-vp { height: 788px; } #s2-img { position: absolute; left: -754px; top: -968px; width: 3110.4px; height: 1749.6px; max-width: none; object-fit: fill; }
+  #s3-vp { height: 788px; } #s3-img { width: 1400px; height: 788px; object-fit: fill; }
+  #s4-screen { width: 394px; height: 853px; } #s4-img { width: 394px; height: 853px; object-fit: fill; }
+  #s5-vp { height: 841px; } #s5-img { width: 1821.9px; height: 1024.8px; left: -41.75px; top: -70.2px; }
+  .fact-card.sm { padding: 14px 20px; gap: 3px; }
+  .fact-card.sm .fc-num { font-size: 44px; }
+  .fact-card.sm .fc-lbl { font-size: 20px; }
+  .st5 .fc-num { transition: none; }
+  .st5 .pending { opacity: 0.35; }
+  .probefade { opacity: 0; }
+</style>
+</head>
+<body class="frame-h theme-velith" data-color-mode="dark" data-dark-theme="dark">
+<div id="root">
+
+  <!-- 1 · HOOK: live flow footage from frame 0 -->
+  <section class="scene theme-velith" id="s1" style="background:#010409">
+    <div class="abs" id="s1-pane" style="left:640px;top:0;width:1280px;height:1080px;overflow:hidden;background:#010409;box-shadow:inset 1px 0 0 var(--color-border-default)">
+      <img id="s1-flow" alt="Live Velith flow field">
+      <div class="cursor" id="s1-cur"></div>
+      <div class="badge-overlay" style="right:18px;bottom:74px"><span class="rec-dot"></span>real pointer pull · 0.5× slow motion · zoomed to canvas</div>
+    </div>
+    <div class="abs" style="left:0;top:0;width:640px;height:1080px;background:linear-gradient(90deg,#010409 0%,#010409 86%,rgba(1,4,9,0.9) 100%);z-index:5"></div>
+    <div class="abs" style="left:56px;top:50px;width:552px;z-index:8">
+      <div class="flex between center">
+        <div class="brandword" style="font-size:30px"><span class="brand-mark" style="width:38px;height:38px;font-size:22px">v.</span>velith</div>
+        <div class="chip-row"><span class="Label lg ember">v0.66.0</span><span class="Label lg">MIT</span></div>
+      </div>
+      <div class="kicker" style="margin-top:76px"><span class="dot"></span>live canvas · real pointer input</div>
+      <h1 class="display" style="margin-top:18px;font-size:116px;line-height:0.93">Draw it.<br><em>Prove it.</em></h1>
+      <p class="lede" style="margin-top:24px;font-size:28px;max-width:520px">Velith is a language for apps that draw and prove things. <strong>This is the real live site at v0.66.0.</strong></p>
+      <div class="chip-row" style="margin-top:22px"><span class="Label lg soft">flow.html</span><span class="Label lg soft">156 particles</span><span class="Label lg soft">Wasm</span></div>
+    </div>
+    <div class="abs" style="left:56px;bottom:44px;width:552px;z-index:8">
+      <div class="capture-note" style="align-items:flex-start;font-size:17px"><span class="rec-dot" style="margin-top:6px"></span>REAL CAPTURE · opencodepers.github.io/velith/flow.html · 1440×810 viewport, real pointer pull · 0.5× slow motion</div>
+      <div class="footer-url" style="margin-top:10px;font-size:19px">opencodepers.github.io/velith/</div>
+    </div>
+  </section>
+
+  <!-- 2 · FLOW FIELD -->
+  <section class="scene theme-velith dotgrid" id="s2">
+    <div class="browser abs" style="left:56px;top:150px;width:1400px;height:836px">
+      <div class="browser-bar">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="urlpill"><span data-icon="globe"></span>https://opencodepers.github.io/velith/flow.html</div>
+        <span class="Label lg ember">LIVE</span>
+      </div>
+      <div class="viewport" id="s2-vp">
+        <img class="shot" id="s2-img" alt="Velith flow field live">
+        <div class="cursor" id="s2-cur"></div>
+        <div class="badge-overlay" style="right:18px;bottom:18px"><span class="rec-dot"></span>real pointer pull · 0.5× slow motion · zoomed to canvas</div>
+      </div>
+    </div>
+    <div class="abs" style="left:1494px;top:152px;width:372px">
+      <div class="kicker"><span class="dot"></span>flow.html · live</div>
+      <h2 class="display sm" style="margin-top:18px;font-size:62px">Flow field,<br>drawn every<br><em>frame.</em></h2>
+      <p class="body-copy" style="margin-top:22px;font-size:24px">Every particle, trail and colour is computed in Velith. The white ring replays the real pointer path from this capture.</p>
+      <div class="fact-card brand" style="margin-top:24px;padding:18px 22px">
+        <div class="fc-num">156<span class="u">particles</span></div>
+        <div class="fc-lbl">in Wasm, drawn on a 2D canvas</div>
+      </div>
+      <p class="small-copy" style="margin-top:18px;font-size:21px">v0.66 writes the preallocated particle lists in place with list element assignment.</p>
+    </div>
+    <div class="capture-note abs" style="left:56px;top:1004px"><span class="rec-dot"></span>REAL CAPTURE · 1440×810 viewport, real mouse input · 0.5× slow motion · zoomed to canvas</div>
+  </section>
+
+  <!-- 3 · ORBIT WIREFRAME (new in v0.66) -->
+  <section class="scene theme-velith dotgrid" id="s3">
+    <div class="abs" style="left:58px;top:50px"><div class="kicker"><span class="dot"></span>orbit.html · live canvas · new in v0.66</div></div>
+    <div class="browser abs" style="left:56px;top:104px;width:1400px;height:836px">
+      <div class="browser-bar">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="urlpill"><span data-icon="globe"></span>https://opencodepers.github.io/velith/orbit.html</div>
+        <span class="Label lg ember">LIVE</span>
+      </div>
+      <div class="viewport" id="s3-vp">
+        <img class="shot" id="s3-img" alt="Velith orbit wireframe live">
+        <div class="cursor" id="s3-cur"></div>
+        <div class="badge-overlay" style="right:18px;bottom:18px"><span class="rec-dot"></span>real pointer rotation · captured live</div>
+      </div>
+    </div>
+    <div class="abs" style="left:1494px;top:106px;width:372px">
+      <div class="kicker"><span class="dot"></span>new in v0.66</div>
+      <h2 class="display sm" style="margin-top:16px;font-size:58px">Orbit wireframe, turned by pointer.</h2>
+      <p class="body-copy" style="margin-top:20px;font-size:23px">This page runs <span class="mono">orbit.wasm</span>. Velith keeps a wireframe cube, a 96-point surface cloud and their projected coordinates in preallocated lists.</p>
+      <p class="body-copy" style="margin-top:14px;font-size:23px"><strong>List element assignment</strong> writes each projection in place on every frame. The pointer sets the target rotation.</p>
+      <div class="chip-row" style="margin-top:22px"><span class="Label lg accent">8 vertices</span><span class="Label lg accent">96 points</span><span class="Label lg">Wasm</span></div>
+      <p class="small-copy" style="margin-top:18px;font-size:20px">The white ring is the real pointer path recorded during this capture of orbit.html.</p>
+    </div>
+    <div class="capture-note abs" style="left:56px;top:1018px"><span class="rec-dot"></span>REAL CAPTURE · opencodepers.github.io/velith/orbit.html · 1440×810 viewport · 150 frames @ 30 fps</div>
+  </section>
+
+  <!-- 4 · MOBILE 390 -->
+  <section class="scene theme-velith dotgrid" id="s4">
+    <div class="phone abs" style="left:96px;top:92px;width:420px;height:879px">
+      <div class="screen" id="s4-screen">
+        <img class="shot" id="s4-img" alt="Velith flow field at 390 px">
+        <div class="cursor" id="s4-cur"></div>
+      </div>
+    </div>
+    <div class="abs" style="left:596px;top:112px;width:1260px">
+      <div class="kicker"><span class="dot"></span>the same page at 390 px</div>
+      <h2 class="display md" style="margin-top:18px;font-size:86px">Small screen.<br><em>Same live flow.</em></h2>
+      <p class="body-copy" style="margin-top:26px;font-size:31px;max-width:1160px">The flow page captured in a real 390×844 mobile viewport, frame for frame. 156 particles in Wasm, with the readout straight from the running loop.</p>
+      <div class="flex gap-4" style="margin-top:34px">
+        <div class="fact-card grow" style="padding:20px 24px"><div class="fc-num">390×844</div><div class="fc-lbl">native viewport and clip frames</div></div>
+        <div class="fact-card grow brand" style="padding:20px 24px"><div class="fc-num">156</div><div class="fc-lbl">particles, live in the canvas</div></div>
+        <div class="fact-card grow" style="padding:20px 24px"><div class="fc-num">Wasm</div><div class="fc-lbl">compiled and run in the browser</div></div>
+      </div>
+      <p class="small-copy" style="margin-top:28px;font-size:25px;max-width:1140px">The ring is the real touch/mouse path from the capture. No fake device frame: the frames inside the phone are the native 390×844 pixels rendered by Chromium.</p>
+      <div class="chip-row" style="margin-top:24px"><span class="Label lg soft">mobile capture</span><span class="Label lg soft">195 frames</span><span class="Label lg soft">6.5 s @ 30 fps</span></div>
+    </div>
+    <div class="capture-note abs" style="left:596px;top:1016px"><span class="rec-dot"></span>REAL CAPTURE · 390×844 mobile viewport · native clip at 30 fps · flow.html</div>
+  </section>
+
+  <!-- 5 · PLAYGROUND -->
+  <section class="scene theme-velith dotgrid" id="s5">
+    <div class="browser abs" style="left:54px;top:176px;width:1040px;height:887px">
+      <div class="browser-bar" style="height:46px">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="urlpill"><span data-icon="globe"></span>https://opencodepers.github.io/velith/playground.html</div>
+        <span class="Label lg ember">LIVE</span>
+      </div>
+      <div class="viewport" id="s5-vp">
+        <img class="shot" id="s5-img" alt="Velith playground live">
+        <div class="cursor" id="s5-cur"></div>
+        <div class="badge-overlay" id="s5-badge" style="left:16px;top:14px"><span class="rec-dot"></span>Map and Set → Run</div>
+      </div>
+    </div>
+    <div class="abs" style="left:1134px;top:170px;width:732px">
+      <div class="kicker"><span class="dot"></span>playground.html · live</div>
+      <h2 class="display sm" style="margin-top:16px;font-size:64px">Compile. Run.<br>Read the <em>real output.</em></h2>
+      <div class="flex gap-3" style="margin-top:24px" id="s5-grid">
+        <div class="fact-card sm st5 grow" style="width:350px"><div class="fc-num" data-k="compile">…</div><div class="fc-lbl">compile time, from the page status</div></div>
+        <div class="fact-card sm st5 grow" style="width:350px"><div class="fc-num" data-k="run">…</div><div class="fc-lbl">run time, from the page status</div></div>
+        <div class="fact-card sm st5 grow" style="width:350px"><div class="fc-num" data-k="lines">…</div><div class="fc-lbl">real program output lines</div></div>
+        <div class="fact-card sm st5 grow" style="width:350px"><div class="fc-num" data-k="wasm">…</div><div class="fc-lbl">Wasm module size</div></div>
+      </div>
+      <p class="body-copy" style="margin-top:22px;font-size:24px">The <strong>Map and Set</strong> preset was clicked, then Run. The page compiled the Velith program to Wasm in the browser and printed 15 real output lines.</p>
+      <div class="flash err" id="s5-flash" style="margin-top:18px;border-color: color-mix(in srgb, var(--color-success-emphasis) 55%, var(--color-border-default)); background: color-mix(in srgb, var(--color-success-emphasis) 9%, var(--color-canvas-subtle))">
+        <span data-icon="check-circle-fill" style="color: var(--color-success-fg)"></span>
+        <div><div class="fl-t" id="s5-flash-t">Run completes in the browser</div><div class="fl-s" id="s5-flash-s">Numbers are read from the page status line after the real Run click.</div></div>
+      </div>
+      <p class="small-copy" style="margin-top:16px;font-size:20px">Clip: 1920×1080 viewport, cropped to the editor and output cards. Pointer ring replays the real click path.</p>
+    </div>
+  </section>
+
+  <!-- 6 · PROVE TERMINAL -->
+  <section class="scene theme-velith dotgrid" id="s6">
+    <div class="term win" style="left:54px;top:118px;width:1230px;height:900px">
+      <div class="term-bar">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="term-title">velith-v0.66.0 — velith prove</div>
+        <span class="Label lg ember term-tag">v0.66.0</span>
+      </div>
+      <div class="term-body pg-prove" id="s6-body"></div>
+    </div>
+    <div class="abs" style="left:1322px;top:118px;width:544px">
+      <div class="kicker"><span class="dot"></span>real checker output</div>
+      <h2 class="display sm" style="margin-top:14px;font-size:62px">18 theorems.<br><em>180 steps.</em></h2>
+      <div class="col gap-3" style="margin-top:22px" id="s6-stats">
+        <div class="fact-card sm" data-k="theorems"><div class="fc-num">…</div><div class="fc-lbl">theorems checked</div></div>
+        <div class="fact-card sm" data-k="steps"><div class="fc-num">…</div><div class="fc-lbl">proof steps checked</div></div>
+        <div class="fact-card sm" data-k="checker"><div class="fc-num">…</div><div class="fc-lbl">checker time · this run</div></div>
+        <div class="fact-card sm" data-k="kernel"><div class="fc-num">…</div><div class="fc-lbl">kernel compile time · this run</div></div>
+      </div>
+      <p class="body-copy" style="margin-top:20px;font-size:23px"><span class="mono">velith prove</span> checked <span class="mono">stdlib/mathproof.vel</span> and <span class="mono">demos/mathx.vel</span>. The 18 theorem lines and the summary are the real output.</p>
+      <p class="small-copy" style="margin-top:14px;font-size:20px">Real PTY run of the installed v0.66.0 release tarball (<span class="mono">velith 0.66.0</span>, Node 24, Linux x64). Output lines replay in real order, paced for readability; timings are from this run.</p>
+    </div>
+    <div class="capture-note abs" style="left:54px;top:1034px"><span class="rec-dot"></span>REAL TERMINAL · PTY transcript · release/v0.66.0 tarball · exit 0</div>
+  </section>
+
+  <!-- 7 · EXPLAIN + STALE CLAIM -->
+  <section class="scene theme-velith dotgrid" id="s7">
+    <div class="term win" style="left:54px;top:112px;width:1230px;height:812px">
+      <div class="term-bar">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="term-title">velith-v0.66.0 — velith explain --check</div>
+        <span class="Label lg ember term-tag">v0.66.0</span>
+      </div>
+      <div class="term-body pg-explain" id="s7-body"></div>
+    </div>
+    <div class="abs" style="left:1322px;top:112px;width:544px">
+      <div class="kicker"><span class="dot"></span>stale-claim check</div>
+      <h2 class="display sm" style="margin-top:14px;font-size:56px">Prose that proves it is still true.</h2>
+      <p class="body-copy" style="margin-top:18px;font-size:23px"><span class="mono">velith explain</span> writes explanations as claims. <span class="mono">--check</span> re-verifies every claim against the code.</p>
+      <div class="flex center gap-3" style="margin-top:20px" id="s7-ok">
+        <span class="Label lg ok">exit 0</span>
+        <span class="small-copy" style="font-size:22px"><strong>227 + 21 claims</strong> verified across mathproof and mathx</span>
+      </div>
+      <div class="flash err" style="margin-top:20px" id="s7-bad">
+        <span data-icon="checklist"></span>
+        <div>
+          <div class="fl-t"><span class="Label" style="background: var(--color-danger-emphasis); color:#fff; border-color:transparent; font-size:20px; line-height:28px; padding:0 10px; vertical-align:middle; margin-right:8px">exit 1</span>error[P012]: stale claim</div>
+          <div class="fl-s" style="font-size:21px;margin-top:8px">We edited the <span class="mono">sum_to</span> description in a copy. The check refused the old explanation and pointed to <span class="mono">demos/mathx.explain.txt:49:1</span>.</div>
+        </div>
+      </div>
+      <p class="small-copy" style="margin-top:18px;font-size:20px">Clean run: 227 claims / 16 theorems for stdlib/mathproof.explain.txt, 21 claims / 2 theorems for demos/mathx.explain.txt. Stale test edits one doc comment in a copy; the repo sources stay untouched.</p>
+    </div>
+    <div class="capture-note abs" style="left:54px;top:940px"><span class="rec-dot"></span>REAL TERMINAL · velith explain --check on v0.66.0 · clean exit 0, edited copy exit 1 with error P012</div>
+  </section>
+
+  <!-- 8 · END CARD -->
+  <section class="scene theme-velith dotgrid" id="s8">
+    <div class="abs" style="left:64px;top:48px;right:64px;display:flex;justify-content:space-between;align-items:center">
+      <div class="brandword" style="font-size:34px"><span class="brand-mark">v.</span>velith</div>
+      <div class="kicker"><span class="dot"></span>v0.66.0 · recorded 23 Dec 2026</div>
+    </div>
+    <div class="abs" style="left:64px;top:126px;width:1010px">
+      <div class="Timeline">
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="pulse"></div><div class="TimelineItem-body">flow.html — 156 particles, pulled by a real pointer<div class="tl-sub tl-mono">live canvas · 1440×810 + native 390×844 mobile capture</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="stack"></div><div class="TimelineItem-body">orbit.html — wireframe cube + 96-point surface cloud<div class="tl-sub tl-mono">new in v0.66 · list element assignment writes projections in place</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ember" data-icon="play"></div><div class="TimelineItem-body">playground.html — Map and Set compiled and ran live<div class="tl-sub tl-mono">compile 38 ms · run 2 ms · 15 lines · Wasm 12279 B (this capture)</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ok" data-icon="shield-check"></div><div class="TimelineItem-body">velith prove — 18 theorems, 180 steps<div class="tl-sub tl-mono">checker 306.9 ms · kernel compile 493.0 ms (this run, v0.66.0)</div></div></div>
+        <div class="TimelineItem tl"><div class="TimelineItem-badge ok" data-icon="checklist"></div><div class="TimelineItem-body">velith explain --check — 248 claims verified<div class="tl-sub tl-mono">one edited doc comment in a copy → exit 1, error[P012]</div></div></div>
+      </div>
+    </div>
+    <div class="abs" style="left:1146px;top:126px;width:710px">
+      <div class="kicker plain">Release</div>
+      <h2 class="display md" style="margin-top:8px;font-size:78px">Velith <em>v0.66.0</em></h2>
+      <div class="Box panel" style="margin-top:16px">
+        <div class="Box-body" style="padding:8px 24px">
+          <div class="link-row" style="padding:11px 0"><span data-icon="repo"></span><div class="lk" style="font-size:21px"><span>repo</span><br><b>github.com/opencodepers/velith</b></div></div>
+          <div class="link-row" style="padding:11px 0"><span data-icon="tag"></span><div class="lk" style="font-size:21px"><span>release</span><br><b>github.com/opencodepers/velith/releases/tag/v0.66.0</b></div></div>
+          <div class="link-row" style="padding:11px 0"><span data-icon="globe"></span><div class="lk" style="font-size:21px"><span>live site</span><br><b>opencodepers.github.io/velith/</b></div></div>
+        </div>
+      </div>
+      <div class="chip-row" style="margin-top:20px"><span class="Label lg ember">v0.66.0</span><span class="Label lg">MIT</span><span class="Label lg soft">opencodepers</span></div>
+      <p class="small-copy" style="margin-top:16px;font-size:20px"><strong>Proof scope, stated plainly:</strong> 18 theorems over Nat and List&lt;Nat&gt; (append, reverse, add, map, sum, mul). It is not a compiler-correctness, overflow, memory-safety, concurrency or sorting proof.</p>
+    </div>
+    <div class="abs" style="left:64px;top:792px;width:1010px">
+      <div class="code-strip" style="font-size:21px;padding:16px 22px;line-height:1.6"><b>real output · velith 0.66.0</b>
+<span class="ok">$ velith prove stdlib/mathproof.vel demos/mathx.vel</span>
+checked 18 theorem(s), 180 step(s); checker 306.9 ms, kernel compile 493.0 ms
+<span class="ok">$ velith explain --check stdlib/mathproof.vel demos/mathx.vel</span>
+checked stdlib/mathproof.explain.txt: 227 claims, 16 theorem(s)
+checked demos/mathx.explain.txt: 21 claims, 2 theorem(s)</div>
+    </div>
+    <div class="abs" style="left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;align-items:center">
+      <div class="capture-note"><span class="rec-dot"></span>REAL FOOTAGE ONLY · live site captures + PTY transcript from the v0.66.0 tarball</div>
+      <div class="footer-url">timings vary per run · music generated in-studio</div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/scenes/studio.js"></script>
+<script>
+const D = 76.5;
+const SCENES = [
+  ["s1", 0.0, 5.0], ["s2", 5.0, 14.5], ["s3", 14.5, 20.5], ["s4", 20.5, 27.5],
+  ["s5", 27.5, 40.0], ["s6", 40.0, 57.0], ["s7", 57.0, 70.0], ["s8", 70.0, 76.5],
+];
+const $ = (id) => document.getElementById(id);
+let flow, orbit, mobile, pg, ev;
+let pgNum = {};
+let proveBlock, explainBlock;
+let s5Ready = false;
+
+window.DURATION = D;
+
+async function boot() {
+  await STUDIO.boot(["globe", "pulse", "stack", "play", "shield-check", "checklist", "check-circle-fill", "repo", "tag"]);
+  [flow, orbit, mobile, pg] = await Promise.all([
+    STUDIO.loadClip("velith-flow-desktop"), STUDIO.loadClip("velith-orbit"),
+    STUDIO.loadClip("velith-flow-mobile"), STUDIO.loadClip("velith-playground"),
+  ]);
+  ev = await STUDIO.loadJSON("/captures/velith/terminal/evidence.json");
+  // Read the live status line from the real playground capture manifest.
+  const pgRaw = await STUDIO.loadJSON("/captures/velith/raw/playground/capture.json");
+  const st = pgRaw.after.status || "";
+  const mm = /Compile (\d+) ms · Run (\d+) ms · (\d+) lines · Wasm (\d+) B/.exec(st);
+  if (!mm) throw new Error("cannot parse playground status: " + st);
+  window.PG = { compileMs: +mm[1], runMs: +mm[2], lines: +mm[3], wasmBytes: +mm[4], status: st, clickRunAt: pgRaw.during.clickRunAt, runDoneAt: pgRaw.during.runDoneAt };
+  pgNum = window.PG;
+  proveBlock = {
+    cmd: ev.prove.cmd, prompt: "velith-v0.66.0 $", typeStart: 0.25, cmdAt: 2.05, doneAt: 5.95,
+    lines: ev.blocks.find((b) => b.id === "prove").lines.map((l, i, arr) => ({ text: l.text, at: i * 0.17, cls: i === arr.length - 1 ? "ok sum" : "" })),
+  };
+  explainBlock = {
+    cmd: ev.explain.cmd, prompt: "velith-v0.66.0 $", typeStart: 0.25, cmdAt: 2.25, doneAt: 0.8,
+    lines: ev.explain.output.split("\n").map((t, i) => ({ text: t, at: i * 0.24, cls: "ok" })),
+  };
+  window.SCENE_READY = true;
+}
+
+function fade(sceneRes) {
+  return sceneRes.a;
+}
+
+window.renderAt = async function (t) {
+  // ----- scene visibility -----
+  for (const [id, a, b] of SCENES) {
+    const enh = STUDIO.showScene(id, t, a, b, 0.42, 0.3);
+    if (enh.on) fade(enh);
+  }
+
+  // ----- S1 hook: full-bleed real flow clip -----
+  if (t < 5.1) {
+    const c = flow, local = Math.max(0, t);
+    const ct = Math.min(0.1 + local * 0.5, c.duration - 0.02); // 0.5x slow motion over the active first 2.35 s of the real capture
+    await STUDIO.setFrame($("s1-flow"), "velith-flow-desktop", Math.floor(ct * 30));
+    const p = STUDIO.pointerAt(c.pointer, ct + c.startOffset);
+    STUDIO.setPointer($("s1-cur"), p, (x, y) => ({ x: x * 1.3333 * 2.9 - 1330, y: y * 1.3333 * 2.9 - 2012 }));
+  }
+
+  // ----- S2 flow field feature -----
+  if (t >= 4.7 && t < 14.8) {
+    const local = Math.max(0, t - 5.0);
+    const ct = Math.min(0.1 + local * 0.5, flow.duration - 0.02); // 0.5x slow motion, zoomed to the real canvas
+    await STUDIO.setFrame($("s2-img"), "velith-flow-desktop", Math.floor(ct * 30));
+    const p = STUDIO.pointerAt(flow.pointer, ct + flow.startOffset);
+    STUDIO.setPointer($("s2-cur"), p, (x, y) => ({ x: x * 1.3333 * 1.62 - 754, y: y * 1.3333 * 1.62 - 968 }));
+  }
+
+  // ----- S3 orbit -----
+  if (t >= 14.2 && t < 20.8) {
+    const local = t - 14.5;
+    const ct = Math.min(local + 0.05, orbit.duration - 0.02);
+    await STUDIO.setFrame($("s3-img"), "velith-orbit", Math.floor(ct * 30));
+    const p = STUDIO.pointerAt(orbit.pointer, ct + orbit.startOffset);
+    STUDIO.setPointer($("s3-cur"), p, (x, y) => ({ x: x * (1400 / 1440), y: y * (788 / 810) }));
+  }
+
+  // ----- S4 mobile 390 -----
+  if (t >= 20.2 && t < 27.8) {
+    const local = t - 20.5;
+    const ct = Math.min(local + 0.08, mobile.duration - 0.02);
+    await STUDIO.setFrame($("s4-img"), "velith-flow-mobile", Math.floor(ct * 30));
+    const p = STUDIO.pointerAt(mobile.pointer, ct + mobile.startOffset);
+    STUDIO.setPointer($("s4-cur"), p, (x, y) => ({ x: x * (394 / 390), y: y * (853 / 844) }));
+  }
+
+  // ----- S5 playground -----
+  if (t >= 27.2 && t < 40.2) {
+    const local = t - 27.5;
+    const ct = Math.min(local + 0.05, pg.duration - 0.02);
+    await STUDIO.setFrame($("s5-img"), "velith-playground", Math.floor(ct * 30));
+    const p = STUDIO.pointerAt(pg.pointer, ct + pg.startOffset);
+    const s = 1040 / 1096;
+    STUDIO.setPointer($("s5-cur"), p, (x, y) => ({ x: (x - 44) * s, y: (y - 74) * s }));
+    // Real values parsed from the live capture's status line.
+    const live = window.PG;
+    const reveal = local > Math.max(4.0, (live.runDoneAt ?? 3.8) + 0.3);
+    if (reveal !== s5Ready) s5Ready = reveal;
+    const liveVals = {
+      compile: `Compile ${live.compileMs}<span class="u">ms</span>`,
+      run: `Run ${live.runMs}<span class="u">ms</span>`,
+      lines: `${live.lines}<span class="u">lines</span>`,
+      wasm: `${live.wasmBytes}<span class="u">B</span>`,
+    };
+    for (const k of ["compile", "run", "lines", "wasm"]) {
+      const num = $("s5-grid").querySelector(`.fc-num[data-k="${k}"]`);
+      const card = num.closest(".fact-card");
+      STUDIO.setHTML(num, reveal ? liveVals[k] : "…");
+      card.classList.toggle("pending", !reveal);
+    }
+    STUDIO.setText($("s5-flash-t"), reveal ? "Run complete · Wasm compiled and executed in the browser" : "Waiting for Run…");
+    STUDIO.setText($("s5-flash-s"), reveal ? `${live.status} — read from the live page status line after the click.` : "Pointer moves to the Run button.");
+  }
+
+  // ----- S6 prove terminal -----
+  if (t >= 39.7 && t < 57.1) {
+    const local = t - 40.0;
+    const rows = STUDIO.term.rows(proveBlock, local);
+    STUDIO.setHTML($("s6-body"), window.S.termHTML(rows));
+    const reveal = local > 5.5;
+    for (const card of $("s6-stats").querySelectorAll(".fact-card")) {
+      const k = card.dataset.k, num = card.querySelector(".fc-num");
+      const map = {
+        theorems: `${ev.prove.theoremCount}`, steps: `${ev.prove.stepCount}`,
+        checker: `${ev.prove.checkerMs} ms`, kernel: `${ev.prove.kernelMs.toFixed(1)} ms`,
+      };
+      STUDIO.setHTML(num, reveal ? map[k] : "…");
+      card.style.opacity = reveal ? "1" : "0.5";
+    }
+  }
+
+  // ----- S7 explain terminal -----
+  if (t >= 56.7 && t < 70.1) {
+    const local = t - 57.0;
+    const S2 = 4.2;
+    const rows = STUDIO.term.rows(explainBlock, local);
+    if (local >= 3.5) {
+      rows.push({ html: `<span class="term-line sep"># copy edited: description sum_to in demos/mathx.explain.txt</span>` });
+      const block2 = {
+        cmd: ev.explain.cmd, prompt: "velith-v0.66.0 $", typeStart: S2, cmdAt: S2 + 2.0, doneAt: 1.05, caretAfter: true,
+        lines: ev.stale.output.split("\n").map((t, i) => ({ text: t, at: i * 0.26, cls: i === 0 ? "ok" : i === 1 ? "err" : "dim", wrap: true })),
+      };
+      for (const r of STUDIO.term.rows(block2, local)) rows.push(r);
+    }
+    STUDIO.setHTML($("s7-body"), window.S.termHTML(rows));
+    $("s7-ok").style.opacity = local > 3.15 ? "1" : "0.35";
+    $("s7-bad").style.opacity = local > 7.55 ? "1" : "0.28";
+  }
+};
+
+boot().catch((e) => { window.SCENE_ERROR = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>
